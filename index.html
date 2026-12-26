@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Ripple pond game</title>
-<meta name="claude:search" content="Ripple is a one-tap chain reaction game for phones, played on moonlit water. You drop a pebble, its ripple opens drifting buds into flowers, and each flower sends out a ripple of its own. It has five illustrated ponds, fifty levels, a daily pond, an endless calm mode, upgrades, wishes and a flower book, and it saves your place. Similar in genre to Boomshine.">
+<meta name="claude:search" content="Ripple is a one-tap chain reaction game for phones, played on moonlit water. You drop a pebble, its ripple opens drifting buds into flowers, and each flower sends out a ripple of its own. It has fifty illustrated ponds of ten pools each, a daily pond, an endless calm mode, upgrades, wishes and a flower book, and it saves your place. Similar in genre to Boomshine.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Yeseva+One&display=swap">
 <style>
@@ -46,7 +46,7 @@ svg{display:block}
 #go b{font:400 25px/1.1 var(--disp)}#go span{font-size:14px;font-weight:600}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .two .btn{display:grid;gap:2px;font-size:16px;padding:9px 12px}.two span{font-size:13px;font-weight:400;color:var(--dim)}
-nav{display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);margin-top:16px}
 nav button{display:grid;justify-items:center;gap:4px;font-size:14px;font-weight:600;padding:8px 0;min-height:56px;position:relative;text-shadow:0 1px 6px #0009}
 nav i{position:absolute;top:4px;left:calc(50% + 10px);width:11px;height:11px;border-radius:9px;background:var(--pet)}
 </style>
@@ -61,6 +61,7 @@ nav i{position:absolute;top:4px;left:calc(50% + 10px);width:11px;height:11px;bor
     <button data-open="map"><svg width="26" height="26"><use href="#i-map"/></svg>Ponds</button>
     <button data-open="grow"><svg width="26" height="26"><use href="#i-grow"/></svg>Grow<i id="dot-grow" hidden></i></button>
     <button data-open="wish"><svg width="26" height="26"><use href="#i-wish"/></svg>Wishes<i id="dot-wish" hidden></i></button>
+    <button data-open="songs"><svg width="26" height="26"><use href="#i-song"/></svg>Songs</button>
     <button data-open="book"><svg width="26" height="26"><use href="#i-book"/></svg>Book</button>
   </nav>
 </main>
@@ -106,7 +107,7 @@ nav i{position:absolute;top:4px;left:calc(50% + 10px);width:11px;height:11px;bor
 <section id="map" class="scr" hidden>
   <div class="top"><button class="ic" data-home aria-label="Back"><svg width="24" height="24"><use href="#i-back"/></svg></button><span class="light"><svg width="18" height="18"><use href="#i-star"/></svg><span id="stars"></span></span></div>
   <div id="reel"></div>
-  <div id="turn"><button class="ic" id="prev" aria-label="Previous pond"><svg width="24" height="24"><use href="#i-back"/></svg></button><span id="turn-t"></span><button class="ic" id="next" aria-label="Next pond"><svg width="24" height="24" style="transform:scaleX(-1)"><use href="#i-back"/></svg></button></div>
+  <div id="turn"><button class="ic" id="prev" aria-label="Previous pond"><svg width="24" height="24"><use href="#i-back"/></svg></button><button class="pill off" id="turn-t" data-open="ponds" aria-label="Choose a pond"></button><button class="ic" id="next" aria-label="Next pond"><svg width="24" height="24" style="transform:scaleX(-1)"><use href="#i-back"/></svg></button></div>
 </section>
 
 <style>
@@ -119,11 +120,13 @@ nav i{position:absolute;top:4px;left:calc(50% + 10px);width:11px;height:11px;bor
 .row{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 .row b{font-size:17px}.row p{font-size:15px;color:var(--dim)}
 .pill{min-height:46px;min-width:88px;padding:8px 14px;border-radius:23px;background:var(--pet);color:var(--on);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:16px}
+.acts{display:grid;gap:6px}
 .pill.off{background:var(--mid);color:var(--dim)}
 .pips{display:flex;gap:4px;margin-top:7px}.pips i{flex:1;max-width:22px;height:6px;border-radius:3px;background:#fff2}.pips i.y{background:var(--pet)}
 .prog{height:8px;border-radius:4px;background:#fff2;margin-top:8px;overflow:hidden}.prog i{display:block;height:100%;background:var(--pet)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;margin-top:10px;text-align:center}
 .grid canvas{width:84px;height:84px;display:block;margin:0 auto}.grid b{display:block;font-size:15px}.grid span{font-size:13px;color:var(--dim)}
+.dab{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 6px;border-radius:26px;border:2px solid;font:400 20px/1 var(--disp)}
 .grid button{border-radius:18px;padding:8px 2px;min-height:44px}.grid button.on{background:var(--mid)}
 .res{text-align:center}.res .big{font:400 60px/1 var(--disp);margin-top:12px}.res .btn{width:100%;margin-top:12px}
 .flw{display:flex;justify-content:center;align-items:center;gap:4px}.flw canvas{width:88px;height:88px}.flw canvas:nth-child(2){width:116px;height:116px}
@@ -150,6 +153,7 @@ nav i{position:absolute;top:4px;left:calc(50% + 10px);width:11px;height:11px;bor
 <symbol id="i-grow" viewBox="0 0 24 24"><path d="M12 22V10M12 14C6 14 4 10 4 6c5 0 8 3 8 8zM12 11c0-5 3-8 8-8 0 5-3 8-8 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
 <symbol id="i-lit" viewBox="0 0 24 24"><path d="M12 1c1.500 6.500 4.500 9.500 11 11-6.500 1.500-9.500 4.500-11 11-1.500-6.500-4.500-9.500-11-11 6.500-1.500 9.500-4.500 11-11z" fill="currentColor"/></symbol>
 <symbol id="i-wish" viewBox="0 0 24 24"><path d="M7 5h10l2 12H5zM9 2h6M9 21h6M12 9v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="i-song" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></g></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 </defs></svg>
 
@@ -170,16 +174,73 @@ const MIX=[l=>({giant:l>2?.08:0,split:l>5?.08:0}),
  l=>({giant:.09,split:.10,magnet:.08,sleeper:.12})];
 /* share of the pond needed for one, two and three stars; tuned by simulating thousands of ponds */
 const FRAC=[[[0.21,0.36,0.43],[0.21,0.34,0.45],[0.23,0.37,0.47],[0.27,0.4,0.53],[0.26,0.39,0.52],[0.28,0.41,0.53],[0.33,0.45,0.61],[0.35,0.5,0.62],[0.32,0.47,0.59],[0.37,0.49,0.63]],[[0.33,0.43,0.57],[0.39,0.52,0.68],[0.44,0.56,0.69],[0.63,0.72,0.84],[0.64,0.76,0.88],[0.59,0.71,0.85],[0.66,0.74,0.86],[0.69,0.81,0.92],[0.67,0.78,0.86],[0.76,0.86,0.95]],[[0.88,0.94,0.98],[0.7,0.82,0.91],[0.88,0.94,0.98],[0.68,0.79,0.88],[0.88,0.94,0.98],[0.81,0.89,0.97],[0.88,0.94,0.98],[0.82,0.89,0.95],[0.88,0.94,0.98],[0.85,0.94,0.97]],[[0.76,0.85,0.94],[0.71,0.83,0.91],[0.78,0.89,0.94],[0.88,0.94,0.98],[0.86,0.92,0.97],[0.87,0.94,0.97],[0.85,0.92,0.97],[0.88,0.94,0.98],[0.88,0.94,0.97],[0.88,0.94,0.98]],[[0.88,0.94,0.98],[0.88,0.94,0.98],[0.88,0.94,0.98],[0.88,0.94,0.98],[0.88,0.94,0.98],[0.88,0.94,0.98],[0.88,0.94,0.98],[0.88,0.94,0.98],[0.88,0.94,0.98],[0.88,0.94,0.98]]];
-function level(w,l){const n=28+w*2+Math.round(l*.8),[a,b,c]=FRAC[w][l],goal=Math.round(n*a);return{w,l,n,goal,s2:Math.max(goal+1,Math.round(n*b)),s3:Math.max(goal+2,Math.round(n*c)),flow:FLOWS[w][l],mix:MIX[w](l)}}
+/* Ponds 6 to 50. Players arrive here with most upgrades, so the water is deeper (ripples reach less far) and the currents vary.
+   GOALS holds flowers needed for one, two and three stars, two digits each, ten pools to a row; also tuned by simulation. */
+const PONDS=50,CUR=['tide','breeze','whirl','shoal','twin','drift'],TYPES=['giant','split','magnet','sleeper'];
+const GOALS=[
+ '232729242729232730242931232831283132253033262932263134263033',
+ '273134303436283335263336293437323538283438323638363940313639',
+ '293031303132303132303233303233293334323435313435333536333536',
+ '343637353738353738363839353839363940384041364041354042394142',
+ '303233313334313334323435323435323436323637333637343738343738',
+ '272829272930272930293031273031303132303233303233303334303334',
+ '313435323536323536323637323637353738333839353739353940353840',
+ '273031283132263032283133293233313334293335303435333536303436',
+ '343637353738353738363839363839373940384041384041394142394142',
+ '313233303234323334323435303335313436343637323537303437353738',
+ '262829272930272930273031262931283132293233283133283334293334',
+ '313435323536323436333637333637343738343839343839363940363940',
+ '273031283032273032273133283033313334303335303234293335293336',
+ '333637353738333738353839353839373940363941364041394142363942',
+ '303233303334313334313435313335303335343637323537333738333638',
+ '272829272930282930293031283031283132313233303233293234323334',
+ '323435333536333536343637333537343638363839343739373940353940',
+ '273031283032283032293133293133293234303335313335313336303335',
+ '343637353738353738363839363839373940384041384041394142394142',
+ '272932283234273032273134303235313436283235303336353738303337',
+ '252829262830262930272931272931262931283133283032293234283134',
+ '323435333536333536343637343637353738363839363839343739373940',
+ '252830262931262931273033273032283134293235283133293235283235',
+ '333537343638343638353739343739363940383941363841374042373942',
+ '303233313334313334323435313335333536333637333637353738333638',
+ '232628252729232628242629262730262931252831262932313334252831',
+ '313435323436323536333637313437313437353839343638353840343840',
+ '293031283032303132313233283033283133323435293235283134333536',
+ '303436313437313437333639333538333639343740343639343840343841',
+ '293133293234293134313335303335313436323437323436333538323537',
+ '242729262830252729252830252730303132283032272932283033273033',
+ '313335323536313336323537333537353638333539343739373940333639',
+ '262931283032273032283033283032262932293234293233293336303235',
+ '343637333538353738363839333538343739384041353741333640384142',
+ '303233303234303234303235303335323436323437313436333537323537',
+ '232528242528242629252729252629242729252730252931272932252831',
+ '293234303236303236323437323336353738333538323538333538333639',
+ '262830282932262831272932293032293234283133293234323436283134',
+ '303336313437313436323538333537313436343639313438333640333640',
+ '313233293133323334323435283033303235343637303236293135353738',
+ '252628262730242729262830262830272931272932283032283033283033',
+ '283033283133293034303235293235293135313336303336303437303337',
+ '252730262831262830272832262831313334283033283033283134283033',
+ '303235323437303235303336323438333638323538333639394042323539',
+ '252731282932262831262832272932262932283134283134303235283034'];
+/* rewards and speed climb gently after the fifth pond instead of running away */
+const tier=w=>w<5?w:4+(w-4)*.1;
+function deep(w,l){const i=w-5,d=i/44,main=CUR[i%6],alt=CUR[(i*5+2+(l>>2))%6],flow=l%3===1?'drift':l%3===2&&l>2?alt:main,n=30+i*3%5*2+Math.round(l*.6);
+ const mix={giant:.07,split:.07,magnet:.06,sleeper:.07+.07*d};mix[TYPES[(i+(i>>2))%4]]+=.1;
+ const q=GOALS[i]||'',at=k=>+q.slice(l*6+k*2,l*6+k*2+2)||k+1;
+ return{w,l,n,goal:at(0),s2:at(1),s3:at(2),flow,mix,reach:(.86-.18*d-.007*l)*(flow==='shoal'?.74:1)}}
+function level(w,l){if(w>4)return deep(w,l);const n=28+w*2+Math.round(l*.8),[a,b,c]=FRAC[w][l],goal=Math.round(n*a);return{w,l,n,goal,s2:Math.max(goal+1,Math.round(n*b)),s3:Math.max(goal+2,Math.round(n*c)),flow:FLOWS[w][l],mix:MIX[w](l)}}
 function seeded(s){return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function power(up,miss=0){return{R:51*(1+.045*(up.reach||0))*(1+.1*Math.min(miss,5)),hold:.95+.08*(up.linger||0),speed:1-.06*(up.calm||0),pebbles:2+(up.pebbles||0),gain:1+.12*(up.glow||0),koi:.22+.1*(up.koi||0)}}
+function power(up,miss=0){return{R:51*(1+.045*(up.reach||0))*(1+.1*Math.min(miss,5)),hold:.95+.08*(up.linger||0),speed:1-.06*(up.calm||0),pebbles:2+(up.pebbles||0),gain:1+.12*(up.glow||0),koi:.22+.1*(up.koi||0),
+ drop:1.12*(1+.025*(up.heavy||0)),giant:1.75+.05*(up.giant||0),seeds:3+(up.seeds||0),pull:2.7+.15*(up.pull||0),thaw:.05*(up.thaw||0),echo:.015*(up.echo||0),luck:.03*(up.luck||0)}}
 function pick(mix,rnd){let r=rnd();for(const k in mix){if(r<mix[k])return k;r-=mix[k]}return'bud'}
-function spawn(g,rnd,grp){const a=rnd()*6.283,s=(15+rnd()*15+g.w*1.5)*g.pw.speed,b=g.box;
+function spawn(g,rnd,grp){const a=rnd()*6.283,s=(15+rnd()*15+tier(g.w)*1.5)*g.pw.speed,b=g.box;
  const o={t:pick(g.mix,rnd),x:b[0]+rnd()*(b[2]-b[0]),y:b[1]+rnd()*(b[3]-b[1]),vx:Math.cos(a)*s,vy:Math.sin(a)*s,c:rnd()*3|0,s:0,hp:1,a:0,ph:rnd()*6.283,cd:0};
  if(o.t==='sleeper')o.hp=2;if(o.t==='giant'){o.vx*=.6;o.vy*=.6}
  if(grp){o.x=Math.min(b[2],Math.max(b[0],grp.x+(rnd()-.5)*130));o.y=Math.min(b[3],Math.max(b[1],grp.y+(rnd()-.5)*130));o.vx=grp.vx+o.vx*.25;o.vy=grp.vy+o.vy*.25;o.g=grp.i}
  return o}
 function start(lv,pw,W,H,pad,rnd=Math.random,mode='level',koi){
+ if(lv.reach)pw={...pw,R:pw.R*lv.reach};
  const g={...lv,mode,pw,W,H,box:[14,pad[0]+14,W-14,H-pad[1]-14],buds:[],rip:[],seeds:[],peb:mode==='zen'?3:pw.pebbles,used:0,bl:0,chain:0,best:0,light:0,mult:1,t:0,quiet:0,done:false,id:1,re:0,got:{}};
  let G=null;if(lv.flow==='shoal')G=[0,1,2,3].map(i=>{const a=rnd()*6.283;return{i,x:W*(.2+rnd()*.6),y:H*(.25+rnd()*.5),vx:Math.cos(a)*24*pw.speed,vy:Math.sin(a)*24*pw.speed}});
  for(let i=0;i<lv.n;i++)g.buds.push(spawn(g,rnd,G&&i%6?G[i%4]:null));
@@ -187,11 +248,12 @@ function start(lv,pw,W,H,pad,rnd=Math.random,mode='level',koi){
  return g}
 function addKoi(g,rnd=Math.random){const a=rnd()*6.283;g.koi={x:g.W/2+Math.cos(a)*g.W*.3,y:g.H/2+Math.sin(a)*g.H*.25,a:rnd()*6.283,s:52*g.pw.speed,t:0}}
 function ripple(g,x,y,R,c,extra){const r={x,y,R,c,t:0,r:0,grow:.62,hold:g.pw.hold,fade:.45,id:g.id++,...extra};g.rip.push(r);return r}
-function drop(g,x,y){if(g.peb<1||g.done)return false;g.peb--;g.used++;if(!g.rip.length&&!g.seeds.length)g.chain=0;ripple(g,x,y,g.pw.R*1.12,-1,{p:1});g.quiet=0;return true}
-function score(g,k){const v=(3+Math.min(g.chain,40)*.45)*(1+g.w*.35)*g.pw.gain*g.mult*k*(g.mode==='zen'?.35:1);g.light+=v;return v}
-function bloom(g,b,emit){b.s=1;b.a=0;g.bl++;g.chain++;g.best=Math.max(g.best,g.chain);g.got[b.t]=(g.got[b.t]||0)+1;score(g,1);
- ripple(g,b.x,b.y,g.pw.R*(b.t==='giant'?1.75:1),b.c,b.t==='magnet'?{pull:1}:0);
- if(b.t==='split')for(let i=0;i<3;i++){const a=b.ph+i*2.094;g.seeds.push({x:b.x,y:b.y,vx:Math.cos(a)*150,vy:Math.sin(a)*150,t:0,c:b.c})}
+function drop(g,x,y){if(g.peb<1||g.done)return false;g.peb--;g.used++;if(!g.rip.length&&!g.seeds.length)g.chain=0;ripple(g,x,y,g.pw.R*(g.pw.drop||1.12),-1,{p:1});g.quiet=0;return true}
+function score(g,k){const v=(3+Math.min(g.chain,40)*.45)*(1+tier(g.w)*.35)*g.pw.gain*g.mult*k*(g.mode==='zen'?.35:1);g.light+=v;return v}
+function bloom(g,b,emit,rnd){b.s=1;b.a=0;g.bl++;g.chain++;g.best=Math.max(g.best,g.chain);g.got[b.t]=(g.got[b.t]||0)+1;score(g,g.pw.luck&&rnd()<g.pw.luck?(b.lucky=1,3):1);
+ ripple(g,b.x,b.y,g.pw.R*(b.t==='giant'?g.pw.giant||1.75:1),b.c,b.t==='magnet'?{pull:1}:0);
+ if(g.pw.echo&&rnd()<g.pw.echo)g.seeds.push({x:b.x,y:b.y,vx:0,vy:0,t:-.7,c:b.c});
+ const sd=g.pw.seeds||3;if(b.t==='split')for(let i=0;i<sd;i++){const a=b.ph+i*6.282/sd;g.seeds.push({x:b.x,y:b.y,vx:Math.cos(a)*150,vy:Math.sin(a)*150,t:0,c:b.c})}
  emit('bloom',b)}
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 function step(g,dt,emit=()=>{},rnd=Math.random){
@@ -200,6 +262,8 @@ function step(g,dt,emit=()=>{},rnd=Math.random){
   let vx=b.vx,vy=b.vy;
   if(g.flow==='breeze'){vx=vx*.6+20*g.pw.speed;vy=vy*.6+Math.sin(g.t*.7+b.y*.01)*7}
   if(g.flow==='whirl'){const dx=b.x-cx,dy=b.y-cy,d=Math.hypot(dx,dy)+30,s=30*g.pw.speed;vx=vx*.5-dy/d*s;vy=vy*.5+dx/d*s}
+  if(g.flow==='tide'){vx=vx*.6+Math.cos(g.t*.8)*34*g.pw.speed;vy*=.7}
+  if(g.flow==='twin'){const up=b.y<cy,dx=b.x-cx,dy=b.y-(up?(y0+cy)/2:(y1+cy)/2),d=Math.hypot(dx,dy)+30,s=(up?30:-30)*g.pw.speed;vx=vx*.5-dy/d*s;vy=vy*.5+dx/d*s}
   if(b.pvx){vx+=b.pvx;vy+=b.pvy;b.pvx*=Math.exp(-3*dt);b.pvy*=Math.exp(-3*dt)}
   b.x+=vx*dt;b.y+=vy*dt;
   if(g.flow==='breeze'){if(b.x>g.W+16){b.x=-14}}else{if(b.x<x0){b.x=x0;b.vx=Math.abs(b.vx)}if(b.x>x1){b.x=x1;b.vx=-Math.abs(b.vx)}}
@@ -211,8 +275,8 @@ function step(g,dt,emit=()=>{},rnd=Math.random){
  g.seeds=g.seeds.filter(s=>!s.dead);
  for(const r of g.rip.slice()){r.t+=dt;const q=Math.min(1,r.t/r.grow);r.r=r.R*(1-(1-q)**3);if(r.t>r.grow+r.hold)continue;
   for(const b of g.buds){if(b.s||b.cd>0)continue;const dx=r.x-b.x,dy=r.y-b.y,d=Math.hypot(dx,dy);
-   if(d<r.r+7){if(--b.hp>0){b.cd=.5;emit('crack',b)}else bloom(g,b,emit)}
-   else if(r.pull&&d<r.R*2.7){const f=170*dt/d;b.pvx=(b.pvx||0)+dx*f;b.pvy=(b.pvy||0)+dy*f}}
+   if(d<r.r+7){if(--b.hp>0&&!(g.pw.thaw&&rnd()<g.pw.thaw)){b.cd=.5;emit('crack',b)}else bloom(g,b,emit,rnd)}
+   else if(r.pull&&d<r.R*(g.pw.pull||2.7)){const f=170*dt/d;b.pvx=(b.pvx||0)+dx*f;b.pvy=(b.pvy||0)+dy*f}}
   if(k&&!k.away&&Math.hypot(r.x-k.x,r.y-k.y)<r.r+12){k.away=.01;k.s*=2.4;g.mult*=2;g.got.koi=(g.got.koi||0)+1;ripple(g,k.x,k.y,g.pw.R*1.3,3);emit('koi',k)}}
  g.rip=g.rip.filter(r=>r.t<r.grow+r.hold+r.fade);
  if(k&&k.away>2.5)g.koi=null;
@@ -224,7 +288,7 @@ function step(g,dt,emit=()=>{},rnd=Math.random){
  else{const all=g.bl>=g.n;if(!busy&&(g.peb<1||all)&&g.used)g.quiet+=dt;else g.quiet=0;if(g.quiet>.55&&!g.done){g.done=true;emit('done')}}
  g.busy=!!busy}
 const starsFor=g=>g.bl>=g.s3?3:g.bl>=g.s2?2:g.bl>=g.goal?1:0;
-return{AREA,level,power,start,step,drop,seeded,starsFor,ripple}})();
+return{AREA,PONDS,tier,level,power,start,step,drop,seeded,starsFor,ripple}})();
 if(typeof module!=='undefined')module.exports=Engine;
 </script>
 
@@ -239,18 +303,69 @@ const WORLDS=[
 {name:'Coral lagoon',say:'Warm shallows where buds swim in shoals.',a:'#128a86',b:'#07405c',m:'#e9fff0',kind:2,deep:'#073c50',mid:'#0f6673',pet:'#ffd873',on:'#3b2500',shape:'plum',cols:[['#ff7a66','#ffd9b8'],['#ffc93f','#fff6c9'],['#ffc2d4','#ffffff']],root:247,scale:[0,2,4,7,11],flower:'Frangipani'},
 {name:'Frozen lake',say:'Some buds sleep in ice. Knock twice.',a:'#4a7a9c',b:'#152c4a',m:'#f2fbff',kind:3,deep:'#17304e',mid:'#2d5577',pet:'#bfeee6',on:'#0b2b35',shape:'ice',cols:[['#8fd8e8','#f4ffff'],['#b9b6f0','#fbf8ff'],['#a8ecd2','#f5fff9']],root:262,scale:[0,2,5,7,9],flower:'Frost flower'},
 {name:'Sky mirror',say:'The water holds every star at once.',a:'#3a2f68',b:'#0c0f2b',m:'#ffd9d2',kind:4,deep:'#161537',mid:'#37306a',pet:'#ffd0a8',on:'#381707',shape:'star',cols:[['#ffc75e','#fff7d0'],['#ff9bb0','#fff0ee'],['#93b8ff','#f3f8ff']],root:175,scale:[0,4,6,7,11],flower:'Star lily'}];
+/* ponds 6 to 50: name, line, flower, water hue/sat/light, sky kind, petal shape, scenery, three flower hues, moon hue */
+const hsl=(h,s,l)=>'#'+[0,8,4].map(n=>{const k=(n+h/30)%12;return Math.round(255*(l-s*Math.min(l,1-l)*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')}).join('');
+const SCALES=[[0,2,4,7,9],[0,3,5,7,10],[0,2,4,7,11],[0,2,5,7,9],[0,4,6,7,11],[0,2,3,7,9],[0,2,5,7,10]];
+[["Tidewater steps","The tide breathes in, and out again.","Sea aster",188,0.6,0.34,0,"daisy","stone",275,330,45,50],
+["Windmill reach","An open stretch where the wind never rests.","Field poppy",150,0.4,0.32,1,"poppy","leaf",8,28,350,40],
+["Snail shell pool","Everything here goes round, slowly.","Bindweed",265,0.4,0.36,0,"plum","stone",320,200,50,45],
+["Minnow bend","Little crowds of buds that stay together.","Marsh marigold",172,0.6,0.35,2,"poppy","leaf",48,30,340,60],
+["Two sisters","Two currents, never quite agreeing.","Twinflower",330,0.4,0.34,1,"sakura","petal",345,290,40,35],
+["Blossom hush","Petals fall and nothing hurries.","Cherry blossom",215,0.45,0.36,0,"sakura","petal",342,325,15,40],
+["Ferry landing","Lanterns rock against the jetty.","Water iris",228,0.5,0.32,4,"lily","lantern",38,265,200,40],
+["Barley mere","Gold fields leaning over the water.","Cornflower",40,0.5,0.34,1,"daisy","leaf",215,50,190,48],
+["Millrace","The old wheel still turns the water.","Wheel dahlia",160,0.45,0.28,0,"dahlia","stone",15,340,48,50],
+["Parrotfish cove","Bright company in clear water.","Hibiscus",190,0.75,0.37,2,"poppy","coral",340,40,290,55],
+["Willow gate","Long leaves comb two slow eddies.","Willow lily",128,0.35,0.29,0,"lily","leaf",55,330,20,60],
+["First frost","Still, pale, and very quiet.","Snowdrop",205,0.4,0.44,3,"lotus","ice",190,280,330,200],
+["Gull harbour","Boats and buds rise on the same swell.","Sea thrift",210,0.5,0.38,0,"dahlia","stone",335,15,50,45],
+["Copper beeches","Bronze leaves race each other home.","Copper mum",18,0.5,0.31,1,"mum","maple",35,10,55,38],
+["Moon well","Drop a wish in and watch it circle.","Moonflower",245,0.45,0.29,4,"star","stone",55,225,310,52],
+["Seahorse garden","Shoals weave between the corals.","Coral bell",178,0.65,0.36,2,"sakura","coral",18,330,52,60],
+["Lantern bridge","Light on both sides of the current.","Lantern lily",285,0.4,0.28,4,"lily","lantern",30,350,50,35],
+["Heron's rest","Nobody moves until the heron does.","Water lily",168,0.35,0.33,0,"lotus","lily",340,50,300,50],
+["Samphire flats","Salt water comes and goes twice a day.","Sea lavender",95,0.3,0.33,1,"daisy","leaf",280,320,45,45],
+["Kite hill tarn","A small lake with a very big sky.","Gentian",200,0.6,0.42,2,"star","petal",230,45,345,55],
+["Rose window","The light turns like stained glass.","Rose",300,0.4,0.32,0,"dahlia","petal",345,20,275,30],
+["Penguin sound","Cold water, warm company.","Ice crocus",218,0.45,0.42,3,"sakura","ice",270,175,330,195],
+["Crossing streams","Where one brook meets another.","Primrose",142,0.45,0.3,0,"sakura","leaf",52,335,25,52],
+["Sleeping orchard","Apple blossom on dark water.","Apple blossom",232,0.38,0.3,4,"plum","petal",348,30,320,42],
+["Whale song bay","A long, low swell from far away.","Blue lotus",222,0.6,0.32,0,"lotus","stone",205,320,45,195],
+["Saffron pass","Warm wind with spice in it.","Saffron crocus",28,0.55,0.34,1,"lily","maple",278,42,340,45],
+["Teacup lagoon","Stir gently.","Tea rose",185,0.45,0.4,2,"dahlia","petal",22,345,50,50],
+["Firefly shallows","Sparks that travel in company.","Glow daisy",138,0.4,0.23,4,"daisy","leaf",58,85,35,65],
+["Dragon gate","Two tails, one very large dragon.","Fire peony",350,0.5,0.28,1,"dahlia","lantern",42,15,345,38],
+["Glass meadow","Ice so clear that you could read through it.","Glass flower",180,0.35,0.44,3,"ice","ice",320,205,275,180],
+["Pearl divers","Hold your breath as the tide turns.","Pearl orchid",198,0.65,0.33,2,"plum","coral",325,40,285,40],
+["Cinnamon wood","Leaves come down by the basketful.","Marigold",12,0.42,0.29,1,"mum","maple",45,25,355,40],
+["Clockmaker's pond","Round and round, never late.","Clockflower",255,0.35,0.33,0,"star","lantern",48,200,335,48],
+["Otter playground","They move in gangs and they know it.","Water poppy",158,0.5,0.33,0,"poppy","lily",50,18,335,52],
+["Plum rain","A soft season with two minds.","Plum blossom",278,0.35,0.34,0,"plum","petal",335,355,300,330],
+["Stone garden","Raked water, patient rocks.","Camellia",110,0.2,0.31,0,"poppy","stone",350,335,40,50],
+["Amber strait","Late sun on a restless channel.","Sunflower",33,0.6,0.35,2,"daisy","stone",46,15,330,42],
+["Thistle moor","Purple hills and a wind with an edge.","Thistle",290,0.3,0.33,1,"mum","leaf",295,325,50,40],
+["Maelstrom","It is calmer than its name. Slightly.","Storm lily",212,0.55,0.27,3,"lily","stone",175,50,330,190],
+["Festival night","Everyone came, all at once.","Firework dahlia",250,0.5,0.26,4,"dahlia","lantern",350,48,185,35],
+["Mirror twins","The sky turns one way, the water another.","Mirror star",202,0.5,0.31,4,"star","ice",315,185,48,200],
+["Aurora fjord","Green light, black water, no sound.","Polar rose",192,0.5,0.29,3,"dahlia","ice",150,320,265,160],
+["Comet tide","The stars pull at the water too.","Comet flower",262,0.5,0.28,4,"star","stone",28,195,325,32],
+["World's edge","The wind goes on. The water does not.","Horizon daisy",320,0.42,0.32,1,"daisy","petal",40,345,275,30],
+["Heart of the pond","Where the very first ripple began.","First lotus",176,0.55,0.26,3,"lotus","lily",345,48,285,50]].forEach(([name,say,flower,h,s,l,kind,shape,decor,f1,f2,f3,m],i)=>WORLDS.push({name,say,flower,kind,shape,decor,a:hsl(h,s,l),b:hsl((h+22)%360,s,.1),m:hsl(m,.9,.9),deep:hsl(h,s*.8,.13),mid:hsl(h,s*.7,.26),pet:hsl(f1,.9,.84),on:hsl(f1,.6,.1),
+ cols:[f1,f2,f3].map(f=>[hsl(f,.82,.7),hsl((f+12)%360,.9,.94)]),dc:[f1,f2,f3].map(f=>hsl(f,.5,.5)),root:[220,196,247,262,175,208,233][i%7],scale:SCALES[(i*3+5)%7]}));
+WORLDS.forEach((w,i)=>w.decor=w.decor||['lily','maple','coral','ice','lantern'][i]);
 const KINDS={bud:['Drifter','Opens at a touch.'],giant:['Giant','Sends out a huge ripple.'],split:['Splitter','Throws three seeds that pop.'],magnet:['Magnet','Pulls nearby buds in.'],sleeper:['Sleeper','Needs waking twice.'],koi:['Golden koi','Doubles your light.']};
-const FLOW={breeze:'A breeze carries the buds across.',whirl:'The water is turning.',shoal:'The buds travel in shoals.'};
-const UPS=[['reach','Wider ripples','Every ripple reaches further',10,70,1.52],['linger','Lingering ripples','Ripples stay open longer',10,80,1.52],['glow','Brighter blooms','More light from every flower',10,90,1.55],['calm','Calmer water','Buds drift more slowly',6,140,1.7],['koi','Koi friend','Golden koi visit more often',5,160,1.8],['pebbles','Extra pebble','One more drop in every pond',3,900,3.4]];
-const PEBS=[['stone','River stone',0,'#cfd6cf','#6c7a78'],['rose','Rose quartz',12,'#ffd3da','#d97f95'],['jade','Jade',30,'#b8f0c8','#3f9b74'],['amber','Amber',55,'#ffe09a','#d9822b'],['moon','Moonstone',85,'#ffffff','#93a9d8'],['comet','Comet',120,'#fff3c9','#ff7d5c']];
-const KEEP=[['first','First bloom','Open one flower',s=>s.st.bl>=1,30],['c10','Ten in a row','Chain 10 from one pebble',s=>s.st.chain>=10,60],['c20','Rolling tide','Chain 20',s=>s.st.chain>=20,150],['c35','The whole choir','Chain 35',s=>s.st.chain>=35,400],['full','Not one missed','Open every bud in a pond',s=>s.st.full>=1,200],['koi','Gold in the water','Reach 5 golden koi',s=>(s.bk.koi||0)>=5,150],['b500','Gardener','Open 500 flowers',s=>s.st.bl>=500,200],['b5k','Head gardener','Open 5,000 flowers',s=>s.st.bl>=5000,900],['w2','Leaf fall','Reach Maple hollow',s=>!!s.lv['0-9'],150],['w5','Star gazer','Reach Sky mirror',s=>!!s.lv['3-9'],800],['s60','Collector','Earn 60 stars',s=>starSum(s)>=60,500],['end','Every pond','Clear all 50 ponds',s=>!!s.lv['4-9'],2000]];
-const WISH={bl:[n=>`Open ${n} flowers`,w=>40+w*25],chain:[n=>`Chain ${n} from one pebble`,w=>9+w*3,1],three:[n=>`Earn three stars ${n===1?'once':n+' times'}`,w=>1+(w>1)],giant:[n=>`Open ${n} giants`,w=>4+w],split:[n=>`Open ${n} splitters`,w=>4+w],clear:[n=>`Clear ${n} ponds`,w=>3],koi:[n=>`Reach ${n===1?'a golden koi':n+' golden koi'}`,w=>1+(w>2)],day:[n=>`Visit today's pond`,w=>1]};
+const FLOW={breeze:'A breeze carries the buds across.',whirl:'The water is turning.',shoal:'The buds travel in shoals.',tide:'The tide sways in and out.',twin:'Two currents turn against each other.'};
+const UPS=[['reach','Wider ripples','Every ripple reaches further',10,70,1.52],['linger','Lingering ripples','Ripples stay open longer',10,80,1.52],['glow','Brighter blooms','More light from every flower',10,90,1.55],['calm','Calmer water','Buds drift more slowly',6,140,1.7],['koi','Koi friend','Golden koi visit more often',5,160,1.8],['pebbles','Extra pebble','One more drop in every pool',3,900,3.4],
+ ['heavy','Heavy pebble','The pebble you drop ripples wider',8,2500,1.4],['thaw','Warm water','Sleepers sometimes wake at the first touch',8,3000,1.4],['pull','Stronger magnets','Magnets pull from further away',5,4000,1.6],['giant','Grander giants','Giants send out even bigger ripples',6,4000,1.5],['luck','Golden pollen','Now and then a flower gives three times the light',10,3000,1.4],['echo','Echoes','Now and then a flower ripples twice',8,5000,1.4],['seeds','More seeds','Splitters throw an extra seed',2,25000,2.4]];
+const PEBS=[['stone','River stone',0,'#cfd6cf','#6c7a78'],['rose','Rose quartz',12,'#ffd3da','#d97f95'],['jade','Jade',30,'#b8f0c8','#3f9b74'],['amber','Amber',55,'#ffe09a','#d9822b'],['moon','Moonstone',85,'#ffffff','#93a9d8'],['comet','Comet',120,'#fff3c9','#ff7d5c'],['opal','Opal',250,'#e9fff8','#b58fd9'],['lapis','Lapis',500,'#a9c4ff','#2f4fb0'],['obsid','Obsidian',900,'#a79fc0','#1d1830'],['sun','Sunstone',1400,'#fff0a0','#ff5a2a']];
+const KEEP=[['first','First bloom','Open one flower',s=>s.st.bl>=1,30],['c10','Ten in a row','Chain 10 from one pebble',s=>s.st.chain>=10,60],['c20','Rolling tide','Chain 20',s=>s.st.chain>=20,150],['c35','The whole choir','Chain 35',s=>s.st.chain>=35,400],['full','Not one missed','Open every bud in a pool',s=>s.st.full>=1,200],['koi','Gold in the water','Reach 5 golden koi',s=>(s.bk.koi||0)>=5,150],['b500','Gardener','Open 500 flowers',s=>s.st.bl>=500,200],['b5k','Head gardener','Open 5,000 flowers',s=>s.st.bl>=5000,900],['w2','Leaf fall','Reach Maple hollow',s=>!!s.lv['0-9'],150],['w5','Star gazer','Reach Sky mirror',s=>!!s.lv['3-9'],800],['s60','Collector','Earn 60 stars',s=>starSum(s)>=60,500],['end','Five ponds','Clear Sky mirror',s=>!!s.lv['4-9'],2000],['p10','Ten ponds','Clear ten ponds',s=>!!s.lv['9-9'],2500],['p20','Twenty ponds','Clear twenty ponds',s=>!!s.lv['19-9'],3500],['p35','Far waters','Clear thirty-five ponds',s=>!!s.lv['34-9'],5000],['s300','Constellation','Earn 300 stars',s=>starSum(s)>=300,2500],['s900','Milky Way','Earn 900 stars',s=>starSum(s)>=900,5000],['all','Every pond','Clear all 50 ponds',s=>!!s.lv['49-9'],10000]];
+const WISH={bl:[n=>`Open ${n} flowers`,w=>40+w*25],chain:[n=>`Chain ${n} from one pebble`,w=>9+w*3,1],three:[n=>`Earn three stars ${n===1?'once':n+' times'}`,w=>1+(w>1)],giant:[n=>`Open ${n} giants`,w=>4+w],split:[n=>`Open ${n} splitters`,w=>4+w],clear:[n=>`Clear ${n} pools`,w=>3],koi:[n=>`Reach ${n===1?'a golden koi':n+' golden koi'}`,w=>1+(w>2)],day:[n=>`Visit today's pond`,w=>1]};
 const starSum=s=>Object.values(s.lv).reduce((a,v)=>a+(v.s|0),0);
 
 /* ---------- saving: this phone first, then the account ---------- */
 const KEY='ripple-save-1';
-const fresh=ep=>({v:1,ep:ep||0,t:0,earned:0,light:0,up:{},lv:{},miss:{},cur:[0,0],bk:{},fl:[0,0,0,0,0],st:{bl:0,chain:0,full:0,drops:0,zen:0},wish:[],keep:{},peb:'stone',set:{snd:true,mus:true,hap:true},seen:{},day:null,round:null});
-const fill=o=>{const f=fresh();return{...f,...o,st:{...f.st,...o.st},set:{...f.set,...o.set}}};
+const fresh=ep=>({v:1,ep:ep||0,t:0,earned:0,light:0,up:{},lv:{},miss:{},cur:[0,0],bk:{},fl:WORLDS.map(()=>0),st:{bl:0,chain:0,full:0,drops:0,zen:0},wish:[],keep:{},peb:'stone',songs:{},song:'lull',set:{snd:true,mus:true,hap:true},seen:{},day:null,round:null});
+const fill=o=>{const f=fresh();return{...f,...o,fl:f.fl.map((_,i)=>(o.fl||[])[i]||0),st:{...f.st,...o.st},set:{...f.set,...o.set}}};
 let S=fresh();try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v===1)S=fill(j)}catch(e){}
 let cloud=null,cloudReady=false,cloudT=0,writing=false,dirty=false,pending=null;
 const ahead=(a,b)=>a.ep!==b.ep?a.ep>b.ep:a.earned!==b.earned?a.earned>b.earned:a.t>b.t;
@@ -260,21 +375,59 @@ function adopt(o){S=fill(o);try{localStorage.setItem(KEY,JSON.stringify(S))}catc
 async function link(){try{if(!window.claude?.use)return;const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;cloud=db.doc('data/users/'+id+'/ripple');
  const s=await cloud.get();if(s.metadata?.fromCache&&!s.exists)return;if(s.exists){let o=null;try{o=JSON.parse(s.data().json)}catch(e){}if(o&&o.v===1&&ahead(o,S)){if(mode==='home')adopt(o);else pending=o}}cloudReady=true;if(S.t){dirty=true;push()}}catch(e){}}
 
+/* ---------- songs ---------- */
+/* Each bar is "chord:melody", one character per eighth note. 1-7 are steps of the scale, a-g the octave above, A-G the octave below,
+   - holds the note and . rests. A bar with no melody lets the harp and chords breathe. */
+const MAJ=[0,2,4,5,7,9,11],MIN=[0,2,3,5,7,8,10],DOR=[0,2,3,5,7,9,10];
+/* voice: wave, attack, ring, overtone ratio, overtone level, octave, level */
+const VOICE={bell:['sine',.006,2.2,3.01,.16,1,.085],kalimba:['sine',.004,1.1,2.76,.2,0,.17],box:['sine',.003,1.6,4.02,.13,1,.075],flute:['triangle',.09,.9,2,.12,0,.1],harp:['triangle',.006,1.7,2,.18,0,.12],koto:['triangle',.003,1.2,3,.25,0,.105]};
+const SONGS=[
+{id:'lull',name:'Lantern lullaby',say:'A slow waltz for a music box.',cost:0,key:65,mode:MAJ,beat:.36,slots:6,v:'box',arp:'0.1.2.',form:'AABAC',
+ A:'1:3---5- 6:6---3- 4:4---6- 5:5----- 1:3---5- 6:a---6- 4:6-5-4- 1:3-----',B:'4:a---6- 3:7---5- 2:6---4- 5:5----- 4:4-5-6- 3:5---3- 2:4-3-2- 5:2-----',C:'1: 6: 4: 5:'},
+{id:'rain',name:'Rain on leaves',say:'Kalimba, close and a little wistful.',cost:500,key:57,mode:MIN,beat:.27,slots:8,v:'kalimba',arp:'0..1..2.',form:'AABAC',
+ A:'1:5-3-1-3- 6:6-3-1--- 3:3-5-7-5- 7:4---2--- 1:5-3-1-3- 6:a-6-3--- 4:4-6-4-3- 5:2-------',B:'4:a---6-4- 1:5---3--- 4:6-5-4-6- 1:5------- 6:6---3-6- 3:7---5--- 7:4-3-2-4- 5:5-------',C:'1: 6: 3: 7:'},
+{id:'boats',name:'Paper boats',say:'A bright little waltz.',cost:1500,key:62,mode:MAJ,beat:.26,slots:6,v:'harp',arp:'0.1212',form:'AABAC',
+ A:'1:5-3-5- 4:6---a- 1:5-3-1- 5:2----- 1:5-3-5- 4:a---6- 5:5-4-2- 1:1-----',B:'6:a-b-c- 3:c---7- 4:a-7-6- 1:5----- 2:6-5-4- 6:3---6- 2:4-3-2- 5:5-----',C:'1: 4: 1: 5:'},
+{id:'koi',name:'Koi dance',say:'Plucked strings, five notes, light feet.',cost:4000,key:55,mode:MAJ,beat:.23,slots:8,v:'koto',arp:'0.2.1.2.',form:'AABAC',
+ A:'1:3-5-6-5- 6:3-2-1--- 4:a-6-5-6- 5:5------- 1:3-5-6-a- 6:6-5-3--- 2:2-3-2-1- 5:2-------',B:'4:6---a--- 1:5---3--- 4:6-a-b-a- 5:b------- 6:c-b-a-6- 3:5---3--- 2:2-3-5-6- 5:5-------',C:'1: 6: 2: 5:'},
+{id:'snow',name:'Snow at midnight',say:'Bells a long way off.',cost:9000,key:64,mode:MIN,beat:.42,slots:6,v:'bell',arp:'0.1.2.',form:'AABAC',
+ A:'1:1---5- 6:3----- 4:4---6- 1:5----- 6:6---a- 3:7---5- 4:4-3-4- 5:2-----',B:'3:5---7- 7:b---7- 6:a---6- 3:5----- 4:6-5-4- 1:3---1- 7:2-1-G- 1:1-----',C:'1: 6: 4: 1:'},
+{id:'river',name:'Slow river',say:'A wooden flute in no hurry at all.',cost:18000,key:62,mode:DOR,beat:.33,slots:8,v:'flute',arp:'0...1.2.',form:'AABAC',
+ A:'1:5---3-4- 4:6---4--- 1:5-4-3--- 7:2------- 1:1-3-5--- 4:6---a--- 7:7-6-4--- 1:5-----..',B:'3:7---5--- 7:b---7--- 4:a-7-6--- 1:5------- 3:3-5-7--- 4:6-4-6--- 2:4-3-2--- 5:2-----..',C:'1: 4: 1: 4:'},
+{id:'fire',name:'Summer fireflies',say:'Quick, warm and twinkling.',cost:30000,key:60,mode:MAJ,beat:.21,slots:8,v:'bell',arp:'01212121',form:'AABAC',
+ A:'1:5-c-b-5- 4:a---6--- 1:5-3-5-a- 5:7---b--- 6:c-b-a-6- 4:6---a--- 2:6-5-4-2- 5:5-------',B:'6:6-a-c--- 3:c-7-5--- 4:6-a-b-a- 1:5------- 6:6-a-c--- 3:c---7--- 4:a-6-4-6- 5:7-------',C:'1: 4: 6: 5:'},
+{id:'first',name:'The first ripple',say:'The big one. Harp under a rising tune.',cost:50000,key:58,mode:MAJ,beat:.3,slots:8,v:'harp',arp:'0.1.2.1.',form:'AABBAC',
+ A:'1:1-3-5--- 3:7---5--- 4:6---a--- 4:6-5-4--- 1:3-5-a--- 6:c---a--- 2:b-a-6--- 5:b-------',B:'6:c---b-a- 4:a---6--- 1:5-6-5-3- 5:2------- 6:3-6-a--- 4:d---a--- 5:b-a-7--- 1:a-------',C:'1: 3: 4: 5:'}];
+for(const x of SONGS){x.bars=[...x.form].flatMap(f=>x[f].split(' ').map(b=>b.split(':')));x.root=440*2**((x.key-69)/12);x.penta=x.mode===MAJ?[0,2,4,7,9]:[0,3,5,7,10]}
+function playBar(c,to,x,i,t0){const[ch,mel]=x.bars[i],n=x.slots,b=x.beat,step=d=>x.root*2**(Math.floor(d/7)+x.mode[((d%7)+7)%7]/12),
+ hit=(f,t,len,[type,at,ring,ratio,over,oct,lv],k=1)=>{f*=2**oct;for(const[q,l]of[[f,lv*k],[f*ratio,lv*k*over]]){const o=c.createOscillator(),g=c.createGain(),e=t+len+ring;o.type=type;o.frequency.value=q;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(l,t+at);if(at>.05)g.gain.setValueAtTime(l,t+Math.max(at,len*.7));g.gain.exponentialRampToValueAtTime(.0003,q===f?e:t+at+(e-t)*.5);o.connect(g);g.connect(to);o.start(t);o.stop(e+.05)}};
+ /* chords swell and overlap; keep them between roughly the G below middle C and the one above */
+ const d=ch-1,tri=[d,d+2,d+4],len=n*b,near=f=>{while(f>330)f/=2;while(f<165)f*=2;return f};
+ for(const k of tri){const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=near(step(k));g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.022,t0+len*.4);g.gain.linearRampToValueAtTime(0,t0+len*1.25);o.connect(g);g.connect(to);o.start(t0);o.stop(t0+len*1.3)}
+ let bass=step(d);while(bass>140)bass/=2;hit(bass,t0,len*.5,['triangle',.02,1.2,2,.5,0,.075]);
+ [...x.arp].forEach((a,s)=>{if(a!=='.')hit(near(step(tri[a])),t0+s*b+Math.random()*.012,0,['sine',.005,.9,2,.2,0,.042],mel?1:1.5)});
+ for(let s=0;s<n&&mel;s++){const m=mel[s];if(m==='-'||m==='.')continue;let e=s+1;while(mel[e]==='-')e++;const o=m<='9'?+m-1:m<='G'?m.charCodeAt()-65-7:m.charCodeAt()-97+7;hit(step(o),t0+s*b+Math.random()*.01,(e-s)*b*.6,VOICE[x.v],(s?.82:1)+Math.random()*.1)}}
+
 /* ---------- sound ---------- */
-const Snd=(()=>{let c,out,wet,mus,pad=[],timer,last=0;
+const Snd=(()=>{let c,out,wet,mus,bus=null,timer,last=0,cur=null,bar=0,next=0,trial=null;
  const on=()=>{if(c){if(c.state!=='running')c.resume().catch(()=>{});return}const A=window.AudioContext||window.webkitAudioContext;if(!A)return;try{c=new A()}catch(e){return}
   const lim=c.createDynamicsCompressor();lim.connect(c.destination);out=c.createGain();out.gain.value=.55;out.connect(lim);
   const n=c.sampleRate*2.6|0,b=c.createBuffer(2,n,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3.2}
   const cv=c.createConvolver();cv.buffer=b;wet=c.createGain();wet.gain.value=.5;wet.connect(cv);cv.connect(lim);
-  mus=c.createGain();mus.gain.value=0;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=620;mus.connect(lp);lp.connect(lim);lp.connect(wet);
-  for(let i=0;i<4;i++){const o=c.createOscillator();o.type=i%2?'triangle':'sine';o.detune.value=i*5-8;const g=c.createGain();g.gain.value=.22;o.connect(g);g.connect(mus);o.start();pad.push(o)}
-  chord();timer=setInterval(chord,9000);vol()};
- let step=0;function chord(){if(!c)return;const w=WORLDS[world],sc=w.scale,b=[0,3,1,4][step++%4];pad.forEach((o,i)=>o.frequency.setTargetAtTime(note(b+[0,2,4,7][i])/2,c.currentTime,1.6))}
- const note=i=>{const w=WORLDS[world],n=w.scale.length;return w.root*2**(Math.floor(i/n)+w.scale[((i%n)+n)%n]/12)};
- const vol=()=>{if(c)mus.gain.setTargetAtTime(S.set.mus?.16:0,c.currentTime,1.2)};
+  mus=c.createGain();mus.gain.value=S.set.mus?1:0;mus.connect(lim);timer=setInterval(tick,150);vol()};
+ /* one song at a time, written a bar ahead of the clock */
+ const song=()=>SONGS.find(x=>x.id===(trial||(S.song==='mix'?cur&&S.songs[cur.id]!==undefined||cur===SONGS[0]?cur.id:SONGS[0].id:S.song)))||SONGS[0];
+ function begin(x){if(bus){const o=bus;o.gain.cancelScheduledValues(c.currentTime);o.gain.setTargetAtTime(0,c.currentTime,.25);setTimeout(()=>o.disconnect(),2500)}
+  cur=x;bar=0;next=c.currentTime+(bus?.7:.3);bus=c.createGain();bus.connect(mus);const w=c.createGain();w.gain.value=.55;bus.connect(w);w.connect(wet)}
+ function tick(){if(!c||c.state!=='running'||!S.set.mus)return;const x=song();if(cur!==x||!bus)begin(x);if(next<c.currentTime)next=c.currentTime+.1;
+  while(next<c.currentTime+.5){playBar(c,bus,cur,bar,next);next+=cur.slots*cur.beat;if(++bar>=cur.bars.length){bar=0;if(S.song==='mix'&&!trial){const own=SONGS.filter(y=>!y.cost||S.songs[y.id]),n=own[(own.indexOf(cur)+1)%own.length];if(n!==cur){const o=bus;setTimeout(()=>o.disconnect(),9000);const t=next+1;bus=null;begin(n);next=t}}}}}
+ const chord=()=>tick();
+ /* flowers play in the key of the song, so the two always agree */
+ const note=i=>{const m=S.set.mus&&cur,w=WORLDS[world],sc=m?cur.penta:w.scale,root=m?cur.root:w.root,n=sc.length;return root*2**(Math.floor(i/n)+sc[((i%n)+n)%n]/12)};
+ const vol=()=>{if(c)mus.gain.setTargetAtTime(S.set.mus?1:0,c.currentTime,.4)};
  function tone(f,t,d,v,type,f2){const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d*.6);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0004,t+d);o.connect(g);g.connect(out);g.connect(wet);o.start(t);o.stop(t+d+.05)}
  const ok=()=>c&&c.state==='running'&&S.set.snd;
- return{on,vol,chord,
+ return{on,vol,chord,try(id){trial=id;tick()},get now(){return cur&&cur.id},
   bloom(i,deep){if(!ok())return;const t=Math.max(c.currentTime,last+.045);if(t-c.currentTime>.5)return;last=t;const k=i<15?i:10+(i%10),f=note(k);tone(f,t,1.1,.2,'sine');tone(f*2.003,t,.5,.06,'triangle');if(deep)tone(f/2,t,1.6,.2,'sine')},
   plop(){if(!ok())return;const t=c.currentTime;tone(520,t,.22,.4,'sine',140);tone(1300,t+.05,.12,.1,'sine',700)},
   crack(){if(ok()){tone(1900,c.currentTime,.12,.1,'triangle',900)}},
@@ -322,13 +475,20 @@ const SHAPE={lotus:{n:[9,8,6],p(x,l,w){x.moveTo(0,0);x.bezierCurveTo(w,-l*.25,w*
  mum:{n:[17,15,11],p(x,l,w){x.moveTo(0,0);x.bezierCurveTo(w*.7,-l*.3,w*1.3,-l*.85,w*.3,-l);x.quadraticCurveTo(0,-l*1.04,-w*.3,-l);x.bezierCurveTo(-w*1.3,-l*.85,-w*.7,-l*.3,0,0)},w:.13},
  plum:{n:[5,5,5],p(x,l,w){x.moveTo(0,0);x.bezierCurveTo(w*.6,-l*.2,w*1.7,-l*.6,w*.8,-l*.93);x.bezierCurveTo(w*.3,-l*1.1,-w*.7,-l*1.02,-w*.95,-l*.7);x.bezierCurveTo(-w*1.1,-l*.4,-w*.3,-l*.2,0,0)},w:.42},
  ice:{n:[6,6,6],p(x,l,w){x.moveTo(0,0);x.lineTo(w,-l*.45);x.lineTo(w*.45,-l*.8);x.lineTo(0,-l);x.lineTo(-w*.45,-l*.8);x.lineTo(-w,-l*.45);x.closePath()},w:.25},
+ daisy:{n:[15,12,9],p(x,l,w){x.moveTo(0,0);x.bezierCurveTo(w*.5,-l*.3,w*1.5,-l*.98,0,-l);x.bezierCurveTo(-w*1.5,-l*.98,-w*.5,-l*.3,0,0)},w:.13},
+ sakura:{n:[5,5,5],p(x,l,w){x.moveTo(0,0);x.bezierCurveTo(w*.9,-l*.25,w*1.4,-l*.85,w*.35,-l);x.lineTo(0,-l*.85);x.lineTo(-w*.35,-l);x.bezierCurveTo(-w*1.4,-l*.85,-w*.9,-l*.25,0,0)},w:.42},
+ poppy:{n:[4,4,5],p(x,l,w){x.moveTo(0,0);x.bezierCurveTo(w*1.7,-l*.25,w*1.4,-l*1.05,0,-l*.94);x.bezierCurveTo(-w*1.4,-l*1.05,-w*1.7,-l*.25,0,0)},w:.52},
+ dahlia:{n:[14,12,9],p(x,l,w){x.moveTo(0,0);x.quadraticCurveTo(w*1.7,-l*.6,0,-l);x.quadraticCurveTo(-w*1.7,-l*.6,0,0)},w:.19},
+ lily:{n:[6,5,3],p(x,l,w){x.moveTo(0,0);x.bezierCurveTo(w*.2,-l*.3,w*1.9,-l*.6,0,-l);x.bezierCurveTo(-w*1.9,-l*.6,-w*.2,-l*.3,0,0)},w:.24},
  star:{n:[6,6,5],p(x,l,w){x.moveTo(0,0);x.bezierCurveTo(w*1.2,-l*.3,w*.45,-l*.6,0,-l);x.bezierCurveTo(-w*.45,-l*.6,-w*1.2,-l*.3,0,0)},w:.3}};
 function petals(x,sh,n,len,c0,c1,rot){for(let i=0;i<n;i++){x.save();x.rotate(rot+i*TAU/n);const w=len*sh.w,g=x.createLinearGradient(0,0,0,-len);g.addColorStop(0,c1);g.addColorStop(.35,c0);g.addColorStop(1,c1);
  x.beginPath();sh.p(x,len,w);x.save();x.shadowColor='#0005';x.shadowBlur=5;x.shadowOffsetY=2;x.fillStyle=g;x.fill();x.restore();x.save();x.clip();x.fillStyle='#0000001c';x.fillRect(0,-len*1.1,w*2,len*1.2);x.restore();x.strokeStyle='#ffffff8c';x.lineWidth=1.2;x.stroke();x.beginPath();x.moveTo(0,-len*.2);x.lineTo(0,-len*.72);x.strokeStyle='#ffffff55';x.lineWidth=1;x.stroke();x.restore()}}
 const glowOf=c=>mk(128,x=>{const g=x.createRadialGradient(0,0,0,0,0,100);g.addColorStop(0,c+'b0');g.addColorStop(.35,c+'48');g.addColorStop(1,c+'00');x.fillStyle=g;x.fillRect(-100,-100,200,200)});
-const cache={};
-function art(w){if(cache[w])return cache[w];const W=WORLDS[w],sh=SHAPE[W.shape],A={fl:[],bud:[],glow:[]};
- W.cols.forEach(([c0,c1],i)=>{A.fl.push([mk(230,x=>petals(x,sh,sh.n[0],92,c0,c1,0)),mk(230,x=>petals(x,sh,sh.n[1],68,c0,c1,TAU/sh.n[1]/2)),mk(230,x=>petals(x,sh,sh.n[2],44,c1,c1,0)),mk(100,x=>{const g=x.createRadialGradient(-20,-25,5,0,0,70);g.addColorStop(0,'#fff7c2');g.addColorStop(1,'#e8a52f');x.fillStyle=g;x.beginPath();x.arc(0,0,58,0,TAU);x.fill();x.fillStyle='#8f5a12';for(let k=0;k<16;k++){const a=k*2.4,r=9*Math.sqrt(k);x.beginPath();x.arc(Math.cos(a)*r,Math.sin(a)*r,4.5,0,TAU);x.fill()}})]);
+/* only a few ponds stay painted: all fifty at once would take about 200 MB */
+const cache=new Map();
+function flowerArt(W,i){const sh=SHAPE[W.shape],[c0,c1]=W.cols[i];return[mk(230,x=>petals(x,sh,sh.n[0],92,c0,c1,0)),mk(230,x=>petals(x,sh,sh.n[1],68,c0,c1,TAU/sh.n[1]/2)),mk(230,x=>petals(x,sh,sh.n[2],44,c1,c1,0)),mk(100,x=>{const g=x.createRadialGradient(-20,-25,5,0,0,70);g.addColorStop(0,'#fff7c2');g.addColorStop(1,'#e8a52f');x.fillStyle=g;x.beginPath();x.arc(0,0,58,0,TAU);x.fill();x.fillStyle='#8f5a12';for(let k=0;k<16;k++){const a=k*2.4,r=9*Math.sqrt(k);x.beginPath();x.arc(Math.cos(a)*r,Math.sin(a)*r,4.5,0,TAU);x.fill()}})]}
+function art(w){if(cache.has(w))return cache.get(w);for(const k of cache.keys()){if(cache.size<5)break;if(k!==world)cache.delete(k)}const W=WORLDS[w],sh=SHAPE[W.shape],A={fl:[],bud:[],glow:[]};
+ W.cols.forEach(([c0,c1],i)=>{A.fl.push(flowerArt(W,i));
   A.glow.push(glowOf(c0));
   const tear=(x,s,a,b)=>{x.save();x.scale(s,s);for(const r of[-.36,.36,0]){x.save();x.rotate(r);const g=x.createLinearGradient(-20,-60,20,40);g.addColorStop(0,b);g.addColorStop(1,a);x.fillStyle=g;x.beginPath();x.moveTo(0,-72);x.bezierCurveTo(14,-46,36,-24,32,8);x.bezierCurveTo(29,34,14,46,0,46);x.bezierCurveTo(-14,46,-29,34,-32,8);x.bezierCurveTo(-36,-24,-14,-46,0,-72);x.fill();x.strokeStyle='#ffffff80';x.lineWidth=2.5;x.stroke();x.restore()}x.fillStyle='#2f7d5b';x.beginPath();x.moveTo(-30,22);x.quadraticCurveTo(0,66,30,22);x.quadraticCurveTo(0,44,-30,22);x.fill();x.restore()};
   A.bud.push({bud:mk(110,x=>tear(x,1.15,c0,c1)),
@@ -336,14 +496,17 @@ function art(w){if(cache[w])return cache[w];const W=WORLDS[w],sh=SHAPE[W.shape],
    split:mk(120,x=>{for(let k=0;k<3;k++){x.save();x.rotate(k*TAU/3);x.translate(0,-38);tear(x,.68,c0,c1);x.restore()}x.fillStyle='#fff';x.beginPath();x.arc(0,0,12,0,TAU);x.fill()}),
    magnet:mk(130,x=>{x.strokeStyle=c1;x.lineWidth=7;x.lineCap='round';for(let k=0;k<3;k++){x.beginPath();for(let q=0;q<=14;q++){const a=k*TAU/3+q*.11,r=88-q*2.6;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.stroke()}tear(x,.72,c0,c1)}),
    sleeper:mk(120,x=>{tear(x,.95,c0,c1);x.fillStyle=w>2?'#d9f4ffb8':'#24604acc';x.strokeStyle='#ffffffd0';x.lineWidth=4;x.beginPath();for(let k=0;k<7;k++){const a=k*TAU/7;x.lineTo(Math.cos(a)*(k%2?84:74),Math.sin(a)*(k%2?84:74))}x.closePath();x.fill();x.stroke();x.lineWidth=6;x.lineCap='round';x.strokeStyle='#22405c';for(const s of[-1,1]){x.beginPath();x.arc(s*24,2,12,.3,Math.PI-.3);x.stroke()}})})});
- A.white=glowOf(W.m.length===7?W.m:'#ffffff');A.gold=glowOf('#ffc84a');A.decor=decor(w);return cache[w]=A}
+ A.white=glowOf(W.m.length===7?W.m:'#ffffff');A.gold=glowOf('#ffc84a');A.decor=decor(w);cache.set(w,A);return A}
 /* floating scenery for each pond, kept to the edges and dimmer than the buds */
-function decor(w){const pads=[];if(w===0)for(let i=0;i<3;i++)pads.push(mk(260,x=>{const g=x.createRadialGradient(-30,-40,10,0,0,95);g.addColorStop(0,['#3f8f68','#2f7a62','#4b9460'][i]);g.addColorStop(1,'#14493f');x.save();x.translate(5,9);x.fillStyle='#0004';x.beginPath();x.arc(0,0,86,.22,TAU-.22);x.lineTo(0,0);x.fill();x.restore();x.fillStyle=g;x.beginPath();x.arc(0,0,86,.22,TAU-.22);x.lineTo(0,0);x.closePath();x.fill();x.strokeStyle='#9fd9a877';x.lineWidth=2.5;x.stroke();x.lineWidth=1.6;x.strokeStyle='#9fd9a83c';for(let a=.5;a<6;a+=.42){x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(a)*78,Math.sin(a)*78);x.stroke()}}));
- if(w===1)for(const c of['#c8402a','#dd7a2c','#9e2b2f'])pads.push(mk(180,x=>{const pt=[[0,-90],[14,-52],[44,-66],[38,-34],[86,-28],[58,-6],[66,22],[24,16],[6,40],[4,84],[-4,84],[-6,40],[-24,16],[-66,22],[-58,-6],[-86,-28],[-38,-34],[-44,-66],[-14,-52]];x.save();x.translate(4,8);x.fillStyle='#0004';x.beginPath();pt.forEach(p=>x.lineTo(...p));x.fill();x.restore();x.fillStyle=c;x.beginPath();pt.forEach(p=>x.lineTo(...p));x.closePath();x.fill();x.save();x.clip();x.fillStyle='#0002';x.fillRect(0,-100,100,200);x.restore();x.strokeStyle='#ffd9a066';x.lineWidth=2;for(const p of[[0,-80],[74,-24],[-74,-24],[54,16],[-54,16]]){x.beginPath();x.moveTo(0,36);x.lineTo(...p);x.stroke()}}));
- if(w===2)for(const c of['#f0705f','#f2a25a','#d9588a'])pads.push(mk(260,x=>{x.lineCap='round';const br=(X,Y,a,l,d,col)=>{const x2=X+Math.cos(a)*l,y2=Y+Math.sin(a)*l;x.strokeStyle=col;x.lineWidth=d*4.4;x.beginPath();x.moveTo(X,Y);x.lineTo(x2,y2);x.stroke();if(d>1)for(const k of[-.55,.1,.6])br(x2,y2,a+k,l*.72,d-1,col)};for(let a=0;a<TAU;a+=TAU/5){br(3,6,a,26,3,'#0003')}for(let a=0;a<TAU;a+=TAU/5)br(0,0,a,26,3,c);for(let a=0;a<TAU;a+=TAU/5)br(-1,-2,a,26,1,'#ffffff30')}));
- if(w===3)for(let i=0;i<3;i++)pads.push(mk(260,x=>{const pt=[];for(let k=0;k<8;k++){const a=k*TAU/8,r=68+((k*7+i*5)%4)*7;pt.push([Math.cos(a)*r,Math.sin(a)*r])}const P=()=>{x.beginPath();pt.forEach(p=>x.lineTo(...p));x.closePath()};x.save();x.translate(5,10);x.fillStyle='#0b233f66';P();x.fill();x.restore();const g=x.createLinearGradient(-60,-70,60,70);g.addColorStop(0,'#e6f6fb');g.addColorStop(1,'#7fb0cb');x.fillStyle=g;P();x.fill();x.strokeStyle='#ffffffaa';x.lineWidth=3;x.stroke();x.strokeStyle='#5d93b477';x.lineWidth=2;x.beginPath();x.moveTo(-40,-34);x.lineTo(-6,0);x.lineTo(30,-14);x.moveTo(-6,0);x.lineTo(8,44);x.stroke()}));
- if(w===4)for(const c of['#ff9a5c','#ffbf6b','#f27a7a'])pads.push(mk(220,x=>{const g0=x.createRadialGradient(0,0,20,0,0,98);g0.addColorStop(0,c+'90');g0.addColorStop(1,c+'00');x.fillStyle=g0;x.fillRect(-100,-100,200,200);x.fillStyle='#53305c';x.beginPath();x.roundRect(-46,-46,92,92,14);x.fill();const g=x.createRadialGradient(0,0,4,0,0,48);g.addColorStop(0,'#fff6cf');g.addColorStop(1,c);x.fillStyle=g;x.beginPath();x.roundRect(-36,-36,72,72,8);x.fill();x.strokeStyle='#53305c99';x.lineWidth=3;x.beginPath();x.moveTo(-36,-36);x.lineTo(36,36);x.moveTo(36,-36);x.lineTo(-36,36);x.stroke()}));
- const r=Engine.seeded(w*91+7),list=[];const n=w===1?15:11;for(let i=0;i<n;i++){const side=i%2,y=(i+.5)/n;list.push({k:i%3,u:side?1.0-r()*.1:r()*.1,v:Math.min(1.02,y*1.1-.04+r()*.05),s:({1:34,4:46}[w]||72)+r()*({1:22,4:20}[w]||46),r:r()*TAU,p:r()*TAU})}
+function decor(w){const W=WORLDS[w],D=W.decor,pads=[];if(D==='lily')for(let i=0;i<3;i++)pads.push(mk(260,x=>{const g=x.createRadialGradient(-30,-40,10,0,0,95);g.addColorStop(0,['#3f8f68','#2f7a62','#4b9460'][i]);g.addColorStop(1,'#14493f');x.save();x.translate(5,9);x.fillStyle='#0004';x.beginPath();x.arc(0,0,86,.22,TAU-.22);x.lineTo(0,0);x.fill();x.restore();x.fillStyle=g;x.beginPath();x.arc(0,0,86,.22,TAU-.22);x.lineTo(0,0);x.closePath();x.fill();x.strokeStyle='#9fd9a877';x.lineWidth=2.5;x.stroke();x.lineWidth=1.6;x.strokeStyle='#9fd9a83c';for(let a=.5;a<6;a+=.42){x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(a)*78,Math.sin(a)*78);x.stroke()}}));
+ if(D==='maple')for(const c of W.dc||['#c8402a','#dd7a2c','#9e2b2f'])pads.push(mk(180,x=>{const pt=[[0,-90],[14,-52],[44,-66],[38,-34],[86,-28],[58,-6],[66,22],[24,16],[6,40],[4,84],[-4,84],[-6,40],[-24,16],[-66,22],[-58,-6],[-86,-28],[-38,-34],[-44,-66],[-14,-52]];x.save();x.translate(4,8);x.fillStyle='#0004';x.beginPath();pt.forEach(p=>x.lineTo(...p));x.fill();x.restore();x.fillStyle=c;x.beginPath();pt.forEach(p=>x.lineTo(...p));x.closePath();x.fill();x.save();x.clip();x.fillStyle='#0002';x.fillRect(0,-100,100,200);x.restore();x.strokeStyle='#ffd9a066';x.lineWidth=2;for(const p of[[0,-80],[74,-24],[-74,-24],[54,16],[-54,16]]){x.beginPath();x.moveTo(0,36);x.lineTo(...p);x.stroke()}}));
+ if(D==='coral')for(const c of W.dc||['#f0705f','#f2a25a','#d9588a'])pads.push(mk(260,x=>{x.lineCap='round';const br=(X,Y,a,l,d,col)=>{const x2=X+Math.cos(a)*l,y2=Y+Math.sin(a)*l;x.strokeStyle=col;x.lineWidth=d*4.4;x.beginPath();x.moveTo(X,Y);x.lineTo(x2,y2);x.stroke();if(d>1)for(const k of[-.55,.1,.6])br(x2,y2,a+k,l*.72,d-1,col)};for(let a=0;a<TAU;a+=TAU/5){br(3,6,a,26,3,'#0003')}for(let a=0;a<TAU;a+=TAU/5)br(0,0,a,26,3,c);for(let a=0;a<TAU;a+=TAU/5)br(-1,-2,a,26,1,'#ffffff30')}));
+ if(D==='ice')for(let i=0;i<3;i++)pads.push(mk(260,x=>{const pt=[];for(let k=0;k<8;k++){const a=k*TAU/8,r=68+((k*7+i*5)%4)*7;pt.push([Math.cos(a)*r,Math.sin(a)*r])}const P=()=>{x.beginPath();pt.forEach(p=>x.lineTo(...p));x.closePath()};x.save();x.translate(5,10);x.fillStyle='#0b233f66';P();x.fill();x.restore();const g=x.createLinearGradient(-60,-70,60,70);g.addColorStop(0,'#e6f6fb');g.addColorStop(1,'#7fb0cb');x.fillStyle=g;P();x.fill();x.strokeStyle='#ffffffaa';x.lineWidth=3;x.stroke();x.strokeStyle='#5d93b477';x.lineWidth=2;x.beginPath();x.moveTo(-40,-34);x.lineTo(-6,0);x.lineTo(30,-14);x.moveTo(-6,0);x.lineTo(8,44);x.stroke()}));
+ if(D==='lantern')for(const c of W.dc||['#ff9a5c','#ffbf6b','#f27a7a'])pads.push(mk(220,x=>{const g0=x.createRadialGradient(0,0,20,0,0,98);g0.addColorStop(0,c+'90');g0.addColorStop(1,c+'00');x.fillStyle=g0;x.fillRect(-100,-100,200,200);x.fillStyle='#53305c';x.beginPath();x.roundRect(-46,-46,92,92,14);x.fill();const g=x.createRadialGradient(0,0,4,0,0,48);g.addColorStop(0,'#fff6cf');g.addColorStop(1,c);x.fillStyle=g;x.beginPath();x.roundRect(-36,-36,72,72,8);x.fill();x.strokeStyle='#53305c99';x.lineWidth=3;x.beginPath();x.moveTo(-36,-36);x.lineTo(36,36);x.moveTo(36,-36);x.lineTo(-36,36);x.stroke()}));
+ if(D==='petal')for(const c of W.dc)pads.push(mk(140,x=>{const P=()=>{x.beginPath();x.moveTo(0,70);x.bezierCurveTo(70,20,60,-60,18,-74);x.lineTo(0,-54);x.lineTo(-18,-74);x.bezierCurveTo(-60,-60,-70,20,0,70)};x.save();x.translate(5,9);x.fillStyle='#0004';P();x.fill();x.restore();const g=x.createLinearGradient(0,-70,0,70);g.addColorStop(0,'#ffffff');g.addColorStop(1,c);x.fillStyle=g;P();x.fill()}));
+ if(D==='leaf')for(const c of['#5f9a5a','#86a94f','#3f7f63'])pads.push(mk(180,x=>{const P=()=>{x.beginPath();x.moveTo(0,-90);x.bezierCurveTo(44,-40,40,40,0,84);x.bezierCurveTo(-40,40,-44,-40,0,-90)};x.save();x.translate(5,8);x.fillStyle='#0004';P();x.fill();x.restore();x.fillStyle=c;P();x.fill();x.strokeStyle='#e6ffd066';x.lineWidth=3;x.beginPath();x.moveTo(0,-80);x.lineTo(0,84);for(let y=-40;y<60;y+=22){x.moveTo(-22,y-14);x.lineTo(0,y+6);x.lineTo(22,y-14)}x.stroke()}));
+ if(D==='stone')for(let i=0;i<3;i++)pads.push(mk(240,x=>{const P=()=>{x.beginPath();x.moveTo(-84,8);x.bezierCurveTo(-86,-50-i*8,-20,-76,30,-62);x.bezierCurveTo(88,-46,92,30,54,56);x.bezierCurveTo(10,80,-80,66,-84,8)};x.save();x.translate(6,11);x.fillStyle='#0005';P();x.fill();x.restore();const g=x.createLinearGradient(-50,-70,50,70);g.addColorStop(0,['#a9b0ad','#8f98a0','#b3a898'][i]);g.addColorStop(1,'#3b444b');x.fillStyle=g;P();x.fill();x.fillStyle='#7fae6a66';x.beginPath();x.ellipse(-22,-28,34,18,-.4,0,TAU);x.fill()}));
+ const small=D==='maple'||D==='petal'||D==='leaf',r=Engine.seeded(w*91+7),list=[];const n=small?15:11;for(let i=0;i<n;i++){const side=i%2,y=(i+.5)/n;list.push({k:i%3,u:side?1.0-r()*.1:r()*.1,v:Math.min(1.02,y*1.1-.04+r()*.05),s:(small?34:D==='lantern'?46:72)+r()*(small?22:D==='lantern'?20:46),r:r()*TAU,p:r()*TAU})}
  return{pads,list}}
 
 /* ---------- drawing ---------- */
@@ -364,12 +527,12 @@ function rings(list,A){X.lineCap='round';const P=PEBS.find(p=>p[0]===S.peb)||PEB
   X.globalAlpha=al*.55;img(r.c===3?A.gold:r.c===-1?A.white:A.glow[r.c%3],r.x,r.y,r.r*2.5);
   X.globalAlpha=al*.95;X.strokeStyle=c;X.lineWidth=2.6;X.beginPath();X.arc(r.x,r.y,Math.max(0,r.r),0,TAU);X.stroke();
   X.globalAlpha=al*.4;X.lineWidth=1.4;for(const k of[.76,.5]){X.beginPath();X.arc(r.x,r.y,r.r*k,0,TAU);X.stroke()}
-  if(r.pull){X.globalAlpha=al*.45;X.lineWidth=2;for(let i=0;i<5;i++){const q=1-((r.t*1.3+i/5)%1);X.beginPath();X.arc(r.x,r.y,r.R*2.6*q,i*1.3-r.t*2,i*1.3-r.t*2+1.1);X.stroke()}}}X.globalAlpha=1}
+  if(r.pull){X.globalAlpha=al*.45;X.lineWidth=2;for(let i=0;i<5;i++){const q=1-((r.t*1.3+i/5)%1);X.beginPath();X.arc(r.x,r.y,r.R*((G&&G.pw.pull||2.7)-.1)*q,i*1.3-r.t*2,i*1.3-r.t*2+1.1);X.stroke()}}}X.globalAlpha=1}
 function budsDraw(list,A,bloomed){for(const b of list){if(!!b.s!==bloomed)continue;if(b.s){const s=(b.t==='giant'?78:46),f=G&&G.mode==='zen'?Math.min(1,(5-b.a)/1.2):1;X.globalAlpha=Math.max(0,f);const g=Math.max(.45,1.5-b.a);X.globalAlpha*=Math.min(1,g*.7);img(A.glow[b.c],b.x,b.y,s*2.1);X.globalAlpha=Math.max(0,f);flower(A,b.c,b.x,b.y,s,b.a,b.ph+b.a*.05)}
   else{const p=1+.07*Math.sin(T*2.4+b.ph),s={bud:35,giant:54,split:41,magnet:46,sleeper:38}[b.t],hot=aim&&Math.hypot(b.x-aim.x,b.y-aim.y)<aim.R+7,k=Math.min(1,b.a*2+.01);X.globalAlpha=(hot?1:.62)*k;img(A.glow[b.c],b.x,b.y,s*(hot?2.6:1.9)*p);X.globalAlpha=k;const wob=Math.sin(T*1.1+b.ph)*.35;let q=b.t;if(q==='sleeper'&&b.hp<2)q='bud';img(A.bud[b.c][q],b.x+(b.cd>0?Math.sin(T*60)*1.5:0),b.y,s*(hot?1.15:p*.5+.5),q==='magnet'?T*1.4:b.ph*.4+wob)}}X.globalAlpha=1}
 function draw(){const A=art(world),g=G&&mode==='play'?G:null,rip=g?g.rip.concat(ambR):ambR;Water.draw(T,rip);
  X.setTransform(DPR*SC,0,0,DPR*SC,0,0);X.clearRect(0,0,LW,LH);
- X.globalAlpha=.24;for(const f of fishes)koi(f.x,f.y,f.a,T*.55+f.p,f.s,world===2?['#063a55','','#063a5599']:['#04141c','','#04141c99']);X.globalAlpha=1;
+ X.globalAlpha=.24;for(const f of fishes)koi(f.x,f.y,f.a,T*.55+f.p,f.s,WORLDS[world].kind===2?['#063a55','','#063a5599']:['#04141c','','#04141c99']);X.globalAlpha=1;
  for(const d of A.decor.list){let x=d.u*LW,y=d.v*LH;for(const r of rip){const dx=x-r.x,dy=y-r.y,l=Math.hypot(dx,dy)+1,q=Math.max(0,1-Math.abs(l-r.r)/40)*Math.max(0,1-r.t);x+=dx/l*q*7;y+=dy/l*q*7}X.globalAlpha=g?.72:.95;img(A.decor.pads[d.k],x+Math.sin(T*.5+d.p)*2.5,y+Math.cos(T*.4+d.p)*2.5,d.s,d.r+Math.sin(T*.3+d.p)*.07)}X.globalAlpha=1;
  const bl=g?g.buds:amb;budsDraw(bl,A,true);rings(rip,A);budsDraw(bl,A,false);
  if(g){for(const s of g.seeds){img(A.glow[s.c],s.x,s.y,26);X.fillStyle=WORLDS[world].cols[s.c][1];X.beginPath();X.arc(s.x,s.y,4.5,0,TAU);X.fill()}
@@ -379,7 +542,7 @@ function draw(){const A=art(world),g=G&&mode==='play'?G:null,rip=g?g.rip.concat(
  if(g&&numA>0&&num>1){X.globalAlpha=Math.min(1,numA);X.fillStyle='#fff6e6';X.textAlign='center';X.shadowColor='#0008';X.shadowBlur=14;X.font=`${(52+Math.min(num,40)*.9)*(1+Math.max(0,numA-1.3)*.8)}px "Yeseva One",Georgia,serif`;X.fillText(num,LW/2,LH-70);X.shadowBlur=0;X.globalAlpha=1}}
 
 /* ---------- loop ---------- */
-const emit=(k,b)=>{if(k==='bloom'){Snd.bloom(G.chain-1,b.t==='giant');num=G.chain;numA=1.6;burst(b.x,b.y,WORLDS[world].cols[b.c][1],b.t==='giant'?18:8);if(G.chain%4===1)buzz(8);
+const emit=(k,b)=>{if(k==='bloom'){if(b.lucky)burst(b.x,b.y,'#ffd76a',14);Snd.bloom(G.chain-1,b.t==='giant');num=G.chain;numA=1.6;burst(b.x,b.y,WORLDS[world].cols[b.c][1],b.t==='giant'?18:8);if(G.chain%4===1)buzz(8);
   const w={8:'Lovely',15:'Gorgeous',24:'Radiant',35:'Glorious'}[G.chain];if(w){cheer(w);flash=Math.min(1,G.chain/24);buzz([15,40,15])}if(G.mode!=='zen'&&G.bl===G.n){cheer('Whole pond!');flash=1.6;for(let i=0;i<8;i++)burst(Math.random()*LW,Math.random()*LH*.8,WORLDS[world].cols[i%3][0],14)}
   if(!S.seen[b.t]){S.seen[b.t]=1}hud()}
  else if(k==='crack')Snd.crack();else if(k==='koi'){Snd.koi();cheer('Double light');burst(b.x,b.y,'#ffd76a',26);buzz(30)}else if(k==='peb')hud();else if(k==='done')finish()};
@@ -403,7 +566,7 @@ const mkR=(x,y,R,c)=>({x,y,R,c,t:0,r:0,grow:.62,hold:.8,fade:.5});
 
 /* ---------- touch ---------- */
 const at=e=>({x:e.clientX/SC,y:e.clientY/SC});let pid=null;
-cv.addEventListener('pointerdown',e=>{Snd.on();if(pid!==null)return;const p=at(e);if(mode==='home'){ambR.push(mkR(p.x,p.y,56,-1));Snd.plop();return}if(mode!=='play'||!G||paused||G.done||G.peb<1)return;pid=e.pointerId;try{cv.setPointerCapture(pid)}catch(x){}aim={...clampP(p),R:G.pw.R*1.12}});
+cv.addEventListener('pointerdown',e=>{Snd.on();if(pid!==null)return;const p=at(e);if(mode==='home'){ambR.push(mkR(p.x,p.y,56,-1));Snd.plop();return}if(mode!=='play'||!G||paused||G.done||G.peb<1)return;pid=e.pointerId;try{cv.setPointerCapture(pid)}catch(x){}aim={...clampP(p),R:G.pw.R*(G.pw.drop||1.12)}});
 const clampP=p=>({x:Math.min(LW-4,Math.max(4,p.x)),y:Math.min(LH-4,Math.max(G.box[1]-10,p.y))});
 cv.addEventListener('pointermove',e=>{if(e.pointerId===pid&&aim)Object.assign(aim,clampP(at(e)))});
 cv.addEventListener('pointerup',e=>{if(e.pointerId!==pid)return;pid=null;const a=aim;aim=null;if(a&&G&&!paused&&Engine.drop(G,a.x,a.y)){Snd.on();Snd.plop();buzz(12);S.st.drops++;burst(a.x,a.y,'#ffffff',6);note('');hud();save()}});
@@ -414,12 +577,13 @@ document.addEventListener('pointerup',()=>Snd.on());
 /* ---------- playing ---------- */
 const daily=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 const pack=()=>!G||G.mode==='zen'?hold:!G.done&&(G.used||G.t>1)?JSON.parse(JSON.stringify(G)):null;
-function play(m,w,l){const up=S.up;let g;world=w;if(m!=='zen')hold=S.round=null;if(m==='day'){const r=Engine.seeded(daily()),lv={...Engine.level(w,3+(r()*6|0)),w};g=Engine.start(lv,Engine.power(up),LW,LH,PAD(),r,'day',true);g.day=daily();g.peb=g.pw.pebbles+1}
- else if(m==='zen')g=Engine.start({...Engine.level(w,5),n:30,flow:'drift'},Engine.power(up),LW,LH,PAD(),Math.random,'zen');
+function play(m,w,l){const up=S.up;let g;world=w;if(m!=='zen')hold=S.round=null;if(m==='day'){const r=Engine.seeded(daily()),lv={...Engine.level(w,3+(r()*6|0)),w,reach:1};g=Engine.start(lv,Engine.power(up),LW,LH,PAD(),r,'day',true);g.day=daily();g.peb=g.pw.pebbles+1}
+ else if(m==='zen')g=Engine.start({...Engine.level(w,5),n:30,flow:'drift',reach:1},Engine.power(up),LW,LH,PAD(),Math.random,'zen');
  else{const k=w+'-'+l;g=Engine.start(Engine.level(w,l),Engine.power(up,S.miss[k]||0),LW,LH,PAD(),Math.random,'level',k==='0-4'&&!S.bk.koi?true:undefined);S.cur=far()}
  enter(g);
  const nw=m==='level'&&['giant','split','magnet','sleeper'].find(t=>!S.seen[t]&&g.buds.some(b=>b.t===t))||(g.koi&&!S.seen.koi?'koi':'');
  if(!S.st.drops)note('<b>Press and hold to aim</b>Let go to drop your pebble.',9);
+ else if(g.reach<1&&!S.seen.deep){S.seen.deep=1;note(`<b>Deeper water</b>Ripples don't reach as far out here. Open ${g.goal} flowers.`,6)}
  else if(nw){S.seen[nw]=1;note(`<b>${KINDS[nw][0]}</b>${KINDS[nw][1]}`,5)}
  else note(m==='zen'?'<b>Still water</b>No goal. Stay as long as you like.':m==='day'?"<b>Today's pond</b>One extra pebble, and a koi.":`<b>Open ${g.goal} flowers</b>${FLOW[g.flow]||''}`,3)}
 function enter(g){G=g;mode='play';paused=false;aim=null;amb=[];ambR=[];numA=0;world=g.w;theme();show('hud');close();$('b-fin').hidden=true;const z=g.mode==='zen';$('meter').hidden=z;[['m1','goal'],['m2','s2'],['m3','s3']].forEach(([i,k])=>$(i).style.left=g[k]/g.n*100+'%');hud();Snd.chord()}
@@ -432,19 +596,19 @@ function tally(g){const s=S.st;s.bl+=g.bl;S.fl[g.w]+=g.bl;s.chain=Math.max(s.cha
 function wishTick(g,st){for(const w of S.wish){if(w.p>=w.n)continue;const k=w.k;const d=k==='bl'?g.bl:k==='three'?+(st===3):k==='clear'?+(st>0&&g.mode==='level'):k==='day'?+(g.mode==='day'):k==='chain'?0:g.got[k]||0;w.p=Math.min(w.n,k==='chain'?Math.max(w.p,g.best):w.p+d)}}
 function wishFill(){const w=Math.min(4,S.cur[0]);while(S.wish.length<3){const ks=Object.keys(WISH).filter(k=>!S.wish.some(x=>x.k===k)&&(k!=='split'||w>0||S.cur[1]>5)&&(k!=='giant'||w>0||S.cur[1]>2)&&(k!=='koi'||w>0||S.cur[1]>3));const k=ks[Math.random()*ks.length|0];S.wish.push({k,n:WISH[k][1](w),p:0,r:Math.round((90+Math.random()*60)*(1+w*.7)/10)*10})}}
 function keepTick(){for(const[id,n,,f,r]of KEEP)if(!S.keep[id]&&f(S)){S.keep[id]=1;give(r);toast(`${n}: ${r} light`)}}
-function finish(){if(!G)return;const g=G,st=Engine.starsFor(g);g.done=true;let bonus=0,html='';tally(g);let got=give(g.light);if(g.bl===g.n){S.st.full++;bonus+=60+40*g.w}
+function finish(){if(!G)return;const g=G,st=Engine.starsFor(g);g.done=true;let bonus=0,html='';tally(g);let got=give(g.light);if(g.bl===g.n){S.st.full++;bonus+=60+40*Engine.tier(g.w)}
  const k=g.w+'-'+g.l,first=!S.lv[k];
- if(g.mode==='day'){const b=S.day&&S.day.d===g.day?S.day.b:0;if(!b)bonus+=100+S.cur[0]*60;S.day={d:g.day,b:Math.max(b,g.bl),n:g.n}}
- else if(st){const o=S.lv[k]||{s:0,b:0};bonus+=Math.max(0,st-o.s)*(18+g.w*14)+(first?20+g.l*4+g.w*25:0);S.lv[k]={s:Math.max(o.s,st),b:Math.max(o.b,g.bl)};delete S.miss[k];S.cur=far()}
+ if(g.mode==='day'){const b=S.day&&S.day.d===g.day?S.day.b:0;if(!b)bonus+=100+Engine.tier(S.cur[0])*60;S.day={d:g.day,b:Math.max(b,g.bl),n:g.n}}
+ else if(st){const o=S.lv[k]||{s:0,b:0};bonus+=Math.max(0,st-o.s)*(18+Engine.tier(g.w)*14)+(first?20+g.l*4+Engine.tier(g.w)*25:0);S.lv[k]={s:Math.max(o.s,st),b:Math.max(o.b,g.bl)};delete S.miss[k];S.cur=far()}
  else S.miss[k]=Math.min(5,(S.miss[k]||0)+1);
  if(bonus)got+=give(bonus);wishTick(g,st);keepTick();save();
- const day=g.mode==='day',win=day||st>0;if(win)Snd.win(st);const last=g.w===4&&g.l===9,nw=first&&g.l===9&&g.w<4;
+ const day=g.mode==='day',win=day||st>0;if(win)Snd.win(st);const last=g.w===WORLDS.length-1&&g.l===9,nw=first&&g.l===9&&!last;
  setTimeout(()=>{if(G!==g)return;sheet(`<div class="res"><div class="flw">${[1,2,3].map(i=>`<canvas width="200" height="200" class="${st>=i?'y':'no'}" data-f="${i-1}"></canvas>`).join('')}</div>
  <h2>${g.bl===g.n?'The whole pond':day?'Today, in bloom':win?['','In bloom','Beautiful','Perfect water'][st]:g.goal-g.bl<4?'So close':'Nearly there'}</h2>
  <p style="margin-top:8px">${g.bl} of ${g.n} flowers, best chain ${g.best}${win?'':`. You need ${g.goal}.`}</p>
  <div class="big light"><svg width="34" height="34"><use href="#i-light"/></svg>${fmt(got)}</div>
  ${win?'':`<p>You keep the light, and your ripples are ${S.miss[k]*10}% wider next time.</p>`}${nw?`<p>${WORLDS[g.w+1].name} is now open.</p>`:''}${last&&first?'<p>That was the last pond. Thank you for playing.</p>':''}
- <button class="btn" data-a="${day||last&&win?'home':win?'next':'again'}">${day||last&&win?'Back to the pond':win?(nw?'See the new pond':'Next pond'):'Try again'}</button>
+ <button class="btn" data-a="${day||last&&win?'home':win?'next':'again'}">${day||last&&win?'Back to the pond':win?(nw?'See the new pond':'Next pool'):'Try again'}</button>
  <div class="duo"><button class="btn alt" data-a="${win?'again':'home'}">${win?'Play again':'Home'}</button><button class="btn alt" data-a="grow">Grow</button></div></div>`,true);
  document.querySelectorAll('.flw canvas').forEach(c=>{const x=c.getContext('2d');for(let i=0;i<4;i++){const s=i===3?50:196,im=art(g.w).fl[+c.dataset.f][i];x.drawImage(im,100-s/2,100-s/2,s,s)}})},500)}
 function again(){const g=G;play(g.mode,g.w,g.l)}
@@ -455,14 +619,14 @@ function leave(){if(G&&G.mode==='zen')endZen();else save();home()}
 function show(id){for(const s of['home','hud','map'])$(s).hidden=s!==id}
 function theme(){const w=WORLDS[world],r=document.documentElement.style;for(const k of['deep','mid','pet','on'])r.setProperty('--'+k,w[k])}
 function home(){S.round=pack();G=null;hold=S.round;mode='home';paused=false;if(pending){const p=pending;pending=null;if(ahead(p,S)){adopt(p);return}push()}
- world=hold?hold.w:S.cur[0];theme();show('home');close();wishFill();document.querySelectorAll('[data-light]').forEach(e=>e.textContent=fmt(S.light));
+ S.cur=far();world=hold?hold.w:S.cur[0];theme();show('home');close();wishFill();document.querySelectorAll('[data-light]').forEach(e=>e.textContent=fmt(S.light));
  const[w,l]=S.cur;$('go-a').textContent=hold?'Carry on':S.earned?'Continue':'Play';$('go-b').textContent=hold?`${hold.mode==='day'?"Today's pond":WORLDS[hold.w].name+' '+(hold.l+1)}, ${hold.bl} open so far`:`${WORLDS[w].name} ${l+1}`;
  $('day-s').textContent=S.day&&S.day.d===daily()?`Best ${S.day.b} of ${S.day.n}`:'New every day';
  $('dot-grow').hidden=!UPS.some(u=>(S.up[u[0]]||0)<u[3]&&cost(u)<=S.light);$('dot-wish').hidden=!S.wish.some(w=>w.p>=w.n)}
 function resume(o){hold=null;const g=JSON.parse(JSON.stringify(o));if(g.mode==='day'&&g.day!==daily()){S.round=null;save();home();toast('A new daily pond has arrived');return}G=g;refit(g);enter(g);note('<b>Right where you left it</b>',2.5);if(g.used&&!g.rip.length&&g.peb<1)g.quiet=0}
 const cost=u=>Math.round(u[4]*u[5]**(S.up[u[0]]||0)/5)*5;
 function sheet(h,lock){const s=$('sheet');s.innerHTML=h;s.dataset.lock=lock?1:'';$('veil').hidden=false;s.scrollTop=0;s.focus({preventScroll:true})}
-function close(){$('veil').hidden=true}
+function close(){$('veil').hidden=true;if(VIEW.heard){VIEW.heard=null;Snd.try(null);Snd.vol()}}
 const head=t=>`<div class="hd"><h2>${t}</h2><button class="ic" data-a="close" aria-label="Close"><svg width="24" height="24"><use href="#i-x"/></svg></button></div>`;
 const purse=()=>`<p class="light"><svg width="20" height="20"><use href="#i-light"/></svg>${fmt(S.light)} light</p>`;
 const VIEW={
@@ -471,30 +635,39 @@ grow(){sheet(head('Grow')+purse()+'<div style="height:12px"></div>'+UPS.map((u,i
 wish(){wishFill();sheet(head('Wishes')+'<p style="color:var(--dim)">Small things to do in your own time. Swap any you don\'t fancy.</p><div style="height:12px"></div>'+S.wish.map((w,i)=>{const d=w.p>=w.n;return`<div class="row"><div><b>${WISH[w.k][0](w.n)}</b><p>${Math.min(w.p,w.n)} of ${w.n}, worth ${w.r} light</p><div class="prog"><i style="width:${w.p/w.n*100}%"></i></div></div><button class="pill ${d?'':'off'}" data-wish="${i}">${d?'Collect':'Swap'}</button></div>`}).join('')
  +`<h3>Keepsakes</h3>`+KEEP.map(k=>`<div class="row" style="${S.keep[k[0]]?'':'opacity:.7'}"><div><b>${k[1]}</b><p>${k[2]}</p></div>${S.keep[k[0]]?'<svg width="28" height="28"><use href="#i-star"/></svg>':`<span class="light"><svg width="15" height="15"><use href="#i-light"/></svg>${k[4]}</span>`}</div>`).join(''))},
 book(){const ks=Object.keys(KINDS);sheet(head('Pond book')+`<div class="grid">${ks.map(k=>`<div><canvas width="168" height="168" data-k="${k}" style="${S.bk[k]?'':'filter:brightness(0);opacity:.35'}"></canvas><b>${S.bk[k]?KINDS[k][0]:'Not met yet'}</b><span>${S.bk[k]?KINDS[k][1]+' '+fmt(S.bk[k])+' so far.':''}</span></div>`).join('')}</div><h3>Flowers</h3><div class="grid">${WORLDS.map((w,i)=>`<div><canvas width="168" height="168" data-w="${i}" style="${S.fl[i]?'':'filter:brightness(0);opacity:.35'}"></canvas><b>${S.fl[i]?w.flower:'Undiscovered'}</b><span>${S.fl[i]?fmt(S.fl[i])+' opened':w.name}</span></div>`).join('')}</div>
- <h3>So far</h3>${[['Flowers opened',S.st.bl],['Longest chain',S.st.chain],['Whole ponds',S.st.full],['Pebbles dropped',S.st.drops],['Longest chain in still water',S.st.zen]].map(r=>`<div class="row"><span>${r[0]}</span><b>${fmt(r[1])}</b></div>`).join('')}`);
- document.querySelectorAll('#sheet canvas').forEach(c=>{const x=c.getContext('2d'),k=c.dataset.k;if(c.dataset.w!==undefined){const L=art(+c.dataset.w).fl[+c.dataset.w%2];L.forEach((im,i)=>{const s=i===3?42:164;x.drawImage(im,84-s/2,84-s/2,s,s)})}else if(k==='koi')drawKoi(x);else x.drawImage(art(k==='sleeper'?3:world).bud[0][k],14,14,140,140)})},
+ <h3>So far</h3>${[['Flowers opened',S.st.bl],['Longest chain',S.st.chain],['Whole pools',S.st.full],['Pebbles dropped',S.st.drops],['Longest chain in still water',S.st.zen]].map(r=>`<div class="row"><span>${r[0]}</span><b>${fmt(r[1])}</b></div>`).join('')}`);
+ /* flowers are painted as they scroll into view */
+ const seen=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){seen.unobserve(e.target);const w=+e.target.dataset.w,x=e.target.getContext('2d');flowerArt(WORLDS[w],w%2).forEach((im,i)=>{const s=i===3?42:164;x.drawImage(im,84-s/2,84-s/2,s,s)})}});
+ document.querySelectorAll('#sheet canvas').forEach(c=>{const x=c.getContext('2d'),k=c.dataset.k;if(c.dataset.w!==undefined)seen.observe(c);else if(k==='koi')drawKoi(x);else x.drawImage(art(k==='sleeper'?3:world).bud[0][k],14,14,140,140)})},
+songs(){const own=x=>!x.cost||S.songs[x.id],on=id=>S.set.mus&&S.song===id,heard=this.heard;sheet(head('Songs')+purse()+'<p style="color:var(--dim);margin:6px 0 12px">Your flowers play along in the same key.</p>'+SONGS.map(x=>`<div class="row"><div><b>${x.name}</b><p>${x.say}</p></div><div class="acts">${own(x)?`<button class="pill ${on(x.id)?'':'off'}" data-song="${x.id}">${on(x.id)?'Playing':'Play'}</button>`:`<button class="pill off" data-try="${x.id}">${heard===x.id?'Stop':'Listen'}</button><button class="pill ${x.cost>S.light?'off':''}" data-song="${x.id}" aria-label="Buy ${x.name} for ${x.cost} light"><svg width="16" height="16"><use href="#i-lit"/></svg>${fmt(x.cost)}</button>`}</div></div>`).join('')
+ +(SONGS.filter(own).length>1?`<div class="row"><div><b>All my songs</b><p>One after another</p></div><button class="pill ${on('mix')?'':'off'}" data-song="mix">${on('mix')?'Playing':'Play'}</button></div>`:'')+(S.set.mus?'<button class="btn alt" style="width:100%;margin-top:12px" data-song="off">Turn music off</button>':''))},
+ponds(){sheet(head('Ponds')+`<div class="grid">${WORLDS.map((w,i)=>{const un=open(i,0);let n=0;for(let l=0;l<10;l++)n+=(S.lv[i+'-'+l]||{s:0}).s;return`<button class="${i===mapAt?'on':''}" data-pond="${i}" style="${un?'':'opacity:.65'}"><i class="dab" style="background:linear-gradient(${w.a},${w.b});border-color:${w.pet}">${i+1}</i><b>${w.name}</b><span>${un?n+' of 30 stars':'Not open yet'}</span></button>`}).join('')}</div>`);const o=$('sheet').querySelector('.on');if(o)o.scrollIntoView({block:'center'})},
 set(){const r=(k,n,d)=>`<div class="row"><div><b>${n}</b>${d?`<p>${d}</p>`:''}</div><button class="sw" role="switch" aria-checked="${S.set[k]}" aria-label="${n}" data-set="${k}"></button></div>`;
  sheet(head('Settings')+r('snd','Sound','Every flower plays the next note')+r('mus','Music')+r('hap','Vibration','On phones that support it')+`<div class="row"><div><b>Your progress</b><p>${cloudReady?'Saved on this device and to your Claude account, so you can carry on from another one.':'Saved on this device as you play.'}</p></div></div><div class="row"><div><b>Start again</b><p>Clears everything you have grown</p></div><button class="pill off" data-a="wipe">Clear</button></div><div style="margin-top:14px"><claude-share style="--claude-color:#fff6e6;--claude-background:#0000"></claude-share></div>`)},
-pause(){paused=true;save();const g=G;sheet(`<div class="res"><h2>Paused</h2><p style="margin-top:8px">${g.mode==='zen'?`${fmt(g.light)} light gathered`:`${g.bl} open, ${g.goal>g.bl?g.goal-g.bl+' to go':'goal reached'}. This pond will wait for you.`}</p><button class="btn" data-a="resume">Carry on</button>${g.mode==='zen'?'':'<button class="btn alt" data-a="again">Start this pond again</button>'}<button class="btn alt" data-a="leave">${g.mode==='zen'?'Collect and go home':'Save and go home'}</button></div>`,true)}};
+pause(){paused=true;save();const g=G;sheet(`<div class="res"><h2>Paused</h2><p style="margin-top:8px">${g.mode==='zen'?`${fmt(g.light)} light gathered`:`${g.bl} open, ${g.goal>g.bl?g.goal-g.bl+' to go':'goal reached'}. This pool will wait for you.`}</p><button class="btn" data-a="resume">Carry on</button>${g.mode==='zen'?'':'<button class="btn alt" data-a="again">Start this pool again</button>'}<button class="btn alt" data-a="leave">${g.mode==='zen'?'Collect and go home':'Save and go home'}</button></div>`,true)}};
 function drawKoi(x){const g=x.createRadialGradient(84,84,5,84,84,80);g.addColorStop(0,'#ffc84a88');g.addColorStop(1,'#ffc84a00');x.fillStyle=g;x.fillRect(0,0,168,168);koiOn(x)}
 function koiOn(x){x.save();x.translate(96,84);x.scale(2,2);x.rotate(-.5);x.fillStyle='#ff9d2e';x.beginPath();x.moveTo(-22,0);x.quadraticCurveTo(-32,-12,-42,-9);x.quadraticCurveTo(-34,0,-42,9);x.quadraticCurveTo(-32,12,-22,0);x.fill();for(const q of[-1,1]){x.beginPath();x.ellipse(8,q*11,9,4,q*.7,0,TAU);x.fill()}x.fillStyle='#ffc53d';x.beginPath();x.moveTo(27,0);x.bezierCurveTo(18,-14,-6,-12,-26,-1);x.lineTo(-26,1);x.bezierCurveTo(-6,12,18,14,27,0);x.fill();x.fillStyle='#fff3cf';x.beginPath();x.ellipse(8,-2,7,5,.3,0,TAU);x.fill();x.fillStyle='#3a1a08';for(const q of[-1,1]){x.beginPath();x.arc(19,q*4.5,1.6,0,TAU);x.fill()}x.restore()}
 /* pond map */
 const open=(w,l)=>w<S.cur[0]||(w===S.cur[0]&&l<=S.cur[1])||!!S.lv[w+'-'+l]||(l?!!S.lv[w+'-'+(l-1)]:w>0&&!!S.lv[(w-1)+'-9']);
 const SPOT=[[22,91],[56,84],[82,72],[56,62],[22,54],[46,43],[80,36],[58,24],[24,18],[54,7]];
 let mapAt=0;
-function map(){mode='map';mapAt=S.cur[0];world=mapAt;theme();show('map');$('stars').textContent=`${starSum(S)} of 150 stars`;
- $('reel').innerHTML=WORLDS.map((w,i)=>{const un=open(i,0);return`<div class="pg" style="--p:${w.pet};--d:${w.deep}"><h2>${w.name}</h2><p>${un?w.say:`Clear ${WORLDS[i-1].name} to open this pond.`}</p><div class="path"><svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${SPOT.map((p,k)=>k?`S${p[0]} ${p[1]+4} ${p}`:`M${p}`).join('')}" fill="none" stroke="${w.pet}" stroke-opacity=".55" stroke-width="2.500" stroke-dasharray="1 8" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${SPOT.map((p,l)=>{const o=open(i,l),v=S.lv[i+'-'+l],now=i===S.cur[0]&&l===S.cur[1];return`<button class="nd ${now?'now':''}" style="left:${p[0]}%;top:${p[1]}%" data-lv="${i}-${l}" ${o?'':'disabled'} aria-label="Pond ${l+1}${v?`, ${v.s} stars`:o?'':', locked'}">${l+1}<span>${[1,2,3].map(s=>`<i class="${v&&v.s>=s?'y':''}"></i>`).join('')}</span></button>`}).join('')}</div></div>`}).join('');
+function map(){mode='map';mapAt=S.cur[0];world=mapAt;theme();show('map');$('stars').textContent=`${starSum(S)} of ${fmt(WORLDS.length*30)} stars`;
+ $('reel').innerHTML=WORLDS.map((w,i)=>{const un=open(i,0);return`<div class="pg" style="--p:${w.pet};--d:${w.deep}"><h2>${w.name}</h2><p>${un?w.say:`Clear ${WORLDS[i-1].name} to open this pond.`}</p><div class="path"><svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${SPOT.map((p,k)=>k?`S${p[0]} ${p[1]+4} ${p}`:`M${p}`).join('')}" fill="none" stroke="${w.pet}" stroke-opacity=".55" stroke-width="2.500" stroke-dasharray="1 8" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${SPOT.map((p,l)=>{const o=open(i,l),v=S.lv[i+'-'+l],now=i===S.cur[0]&&l===S.cur[1];return`<button class="nd ${now?'now':''}" style="left:${p[0]}%;top:${p[1]}%" data-lv="${i}-${l}" ${o?'':'disabled'} aria-label="Pool ${l+1}${v?`, ${v.s} stars`:o?'':', locked'}">${l+1}<span>${[1,2,3].map(s=>`<i class="${v&&v.s>=s?'y':''}"></i>`).join('')}</span></button>`}).join('')}</div></div>`}).join('');
  $('reel').scrollLeft=mapAt*$('reel').clientWidth;turn()}
-function turn(){$('turn-t').textContent=`${mapAt+1} of 5`;$('prev').style.visibility=mapAt?'visible':'hidden';$('next').style.visibility=mapAt<4?'visible':'hidden'}
-$('reel').addEventListener('scroll',()=>{const i=Math.round($('reel').scrollLeft/$('reel').clientWidth);if(mode==='map'&&i!==mapAt&&i>=0&&i<5){mapAt=i;world=i;theme();turn()}},{passive:true});
+function turn(){$('turn-t').textContent=`${mapAt+1} of ${WORLDS.length}`;$('prev').style.visibility=mapAt?'visible':'hidden';$('next').style.visibility=mapAt<WORLDS.length-1?'visible':'hidden'}
+$('reel').addEventListener('scroll',()=>{const i=Math.round($('reel').scrollLeft/$('reel').clientWidth);if(mode==='map'&&i!==mapAt&&i>=0&&i<WORLDS.length){mapAt=i;world=i;theme();turn()}},{passive:true});
 const flip=d=>$('reel').scrollTo({left:(mapAt+d)*$('reel').clientWidth,behavior:calm?'auto':'smooth'});$('prev').onclick=()=>flip(-1);$('next').onclick=()=>flip(1);
 $('reel').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(b&&!b.disabled){G=null;play('level',...b.dataset.lv.split('-').map(Number))}});
 /* the furthest pond stays the "Continue" target even when replaying an old one */
-const far=()=>{let w=0,l=0;while(S.lv[w+'-'+l]){if(l<9)l++;else if(w<4){w++;l=0}else break}return[w,l]};
+const far=()=>{let w=0,l=0;while(S.lv[w+'-'+l]){if(l<9)l++;else if(w<WORLDS.length-1){w++;l=0}else break}return[w,l]};
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Snd.tap();const d=b.dataset;
  if(d.home!==undefined)home();else if(d.open)d.open==='map'?map():VIEW[d.open]();
+ else if(d.pond){close();$('reel').scrollTo({left:d.pond*$('reel').clientWidth,behavior:'instant'})}
  else if(d.buy){const u=UPS[d.buy],c=cost(u);if(c<=S.light){S.light-=c;S.up[u[0]]=(S.up[u[0]]||0)+1;Snd.win(1);buzz(15);save();const y=$('sheet').scrollTop,lk=G;VIEW.grow();$('sheet').scrollTop=y}else toast(`${fmt(c-S.light)} more light needed`)}
+ else if(d.try){VIEW.heard=VIEW.heard===d.try?null:d.try;if(VIEW.heard&&!S.set.mus){S.set.mus=true;Snd.vol();save()}Snd.on();Snd.try(VIEW.heard);const y=$('sheet').scrollTop;VIEW.songs();$('sheet').scrollTop=y}
+ else if(d.song){const x=SONGS.find(q=>q.id===d.song);if(x&&x.cost&&!S.songs[x.id]){if(x.cost>S.light){toast(`${fmt(x.cost-S.light)} more light needed`);return}S.light-=x.cost;S.songs[x.id]=1;Snd.win(1);buzz(15);toast(`${x.name} is yours`)}
+  VIEW.heard=null;if(d.song==='off')S.set.mus=false;else{S.set.mus=true;S.song=d.song}Snd.on();Snd.vol();Snd.try(null);save();const y=$('sheet').scrollTop;VIEW.songs();$('sheet').scrollTop=y}
  else if(d.peb){S.peb=d.peb;save();const y=$('sheet').scrollTop;VIEW.grow();$('sheet').scrollTop=y}
  else if(d.wish){const w=S.wish[d.wish];if(w.p>=w.n){give(w.r);toast(`${w.r} light`);Snd.win(2)}S.wish.splice(d.wish,1);const ex=w.k;wishFill();save();VIEW.wish()}
  else if(d.set){S.set[d.set]=!S.set[d.set];b.setAttribute('aria-checked',S.set[d.set]);Snd.on();Snd.vol();save()}
@@ -502,7 +675,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 function shut(){if(mode==='play'&&G&&G.done){const g=G;close();G=null;S.cur=far();map()}else if(mode==='home')home();else close()}
 $('veil').addEventListener('click',e=>{if(e.target===$('veil')&&!$('sheet').dataset.lock)shut()});
 $('go').onclick=()=>{if(hold)resume(hold);else{S.cur=far();play('level',...S.cur)}};
-$('b-day').onclick=()=>{const h=hold;if(h&&h.mode==='day')resume(h);else{hold=null;play('day',daily()%5)}};$('b-zen').onclick=()=>{play('zen',S.cur[0])};
+$('b-day').onclick=()=>{const h=hold;if(h&&h.mode==='day')resume(h);else{hold=null;play('day',Engine.seeded(daily()+1)()*WORLDS.length|0)}};$('b-zen').onclick=()=>{play('zen',S.cur[0])};
 $('b-set').onclick=()=>VIEW.set();$('b-pause').onclick=()=>{if(G&&!G.done)VIEW.pause()};$('b-fin').onclick=()=>{if(G&&!G.done){$('b-fin').hidden=true;finish()}};
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('veil').hidden){if(paused){paused=false;close()}else if(!$('sheet').dataset.lock)shut()}else if(mode==='play'&&G&&!G.done)VIEW.pause()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){aim=null;pid=null;if(mode==='play'&&G&&!G.done&&!paused)VIEW.pause();else save();push();Snd.sleep()}else Snd.on()});
@@ -512,7 +685,7 @@ if(window.claude?.hot){try{claude.hot.snapshot?.(()=>({...S,round:pack()||S.roun
 
 size();for(let i=0;i<3;i++)fishes.push({x:Math.random()*LW,y:Math.random()*LH,a:Math.random()*TAU,p:i*2,s:.95+i*.2});
 hold=S.round;home();link();requestAnimationFrame(frame);
-window.__r={get S(){return S},get G(){return G},get mode(){return mode}};
+window.__r={get S(){return S},get G(){return G},get mode(){return mode},get song(){return Snd.now}};
 }
 </script>
 </body>
