@@ -5,6 +5,14 @@
 <title>Ripple pond game</title>
 <meta name="claude:search" content="Ripple is a one-tap chain reaction game for phones, played on moonlit water. You drop a pebble, its ripple opens drifting buds into flowers, and each flower sends out a ripple of its own. It has fifty illustrated ponds of ten pools each, a daily pond, an endless calm mode, upgrades, wishes and a flower book, and it saves your place. Similar in genre to Boomshine.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Ripple">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#062a2e">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Yeseva+One&display=swap">
 <style>
 :root{color-scheme:dark;--ink:#fff6e6;--dim:#fff6e6cc;--pet:#ffb3c1;--on:#2b0f1a;--deep:#062a2e;--mid:#0d4544;--line:#fff6e62e;
@@ -120,6 +128,7 @@ nav i{position:absolute;top:4px;left:calc(50% + 10px);width:11px;height:11px;bor
 .row{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 .row b{font-size:17px}.row p{font-size:15px;color:var(--dim)}
 .pill{min-height:46px;min-width:88px;padding:8px 14px;border-radius:23px;background:var(--pet);color:var(--on);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:16px}
+textarea{display:block;width:100%;margin-top:12px;padding:12px;border-radius:16px;border:1px solid var(--line);background:#0004;color:var(--ink);font:400 16px/1.4 ui-monospace,monospace;resize:none;word-break:break-all;user-select:text;-webkit-user-select:text}textarea[hidden]{display:none}#code-msg:not(:empty){margin-top:10px}
 .acts{display:grid;gap:6px}
 .pill.off{background:var(--mid);color:var(--dim)}
 .pips{display:flex;gap:4px;margin-top:7px}.pips i{flex:1;max-width:22px;height:6px;border-radius:3px;background:#fff2}.pips i.y{background:var(--pet)}
@@ -374,6 +383,20 @@ async function push(){if(!cloud||!cloudReady||writing||!dirty||pending)return;wr
 function adopt(o){S=fill(o);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}G=null;home();toast('Picked up where you left off')}
 async function link(){try{if(!window.claude?.use)return;const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;cloud=db.doc('data/users/'+id+'/ripple');
  const s=await cloud.get();if(s.metadata?.fromCache&&!s.exists)return;if(s.exists){let o=null;try{o=JSON.parse(s.data().json)}catch(e){}if(o&&o.v===1&&ahead(o,S)){if(mode==='home')adopt(o);else pending=o}}cloudReady=true;if(S.t){dirty=true;push()}}catch(e){}}
+
+/* ---------- progress codes: carry a save between browsers ---------- */
+const sumOf=t=>{let h=7;for(let i=0;i<t.length;i++)h=Math.imul(h,31)+t.charCodeAt(i)|0;return(h>>>0).toString(36)};
+function toCode(){const{lv,round,t,ep,...o}=S;let l='';for(let i=0;i<WORLDS.length*10;i++){const v=lv[(i/10|0)+'-'+i%10];l+=v?(v.s|0)+String(Math.min(99,v.b|0)).padStart(2,'0'):'000'}
+ const b=btoa(JSON.stringify({...o,l:l.replace(/(000)+$/,'')}));return'RIPPLE1.'+b+'.'+sumOf(b)}
+/* a code is text from outside, so only known fields of the right type are let through */
+function fromCode(text){const m=/^RIPPLE1\.([A-Za-z0-9+/=]+)\.([a-z0-9]+)$/.exec(text.replace(/\s+/g,''));if(!m||sumOf(m[1])!==m[2])return null;let o;try{o=JSON.parse(atob(m[1]))}catch(e){return null}if(!o||o.v!==1)return null;
+ const n=(v,max=1e12)=>Number.isFinite(v)?Math.min(max,Math.max(0,v)):0,nums=(x,keys,max)=>Object.fromEntries(keys.filter(k=>x&&n(x[k])).map(k=>[k,n(x[k],max)])),flags=(x,keys)=>Object.fromEntries(keys.filter(k=>x&&x[k]).map(k=>[k,1])),f=fresh(),lv={},l=String(o.l||'');
+ for(let i=0;i<WORLDS.length*10;i++){const st=+l[i*3]||0;if(st)lv[(i/10|0)+'-'+i%10]={s:Math.min(3,st),b:+l.slice(i*3+1,i*3+3)||0}}
+ return fill({v:1,earned:n(o.earned),light:n(o.light),up:Object.fromEntries(UPS.filter(u=>o.up&&n(o.up[u[0]])).map(u=>[u[0],n(o.up[u[0]],u[3])|0])),lv,miss:nums(o.miss,Array.from({length:WORLDS.length*10},(_,i)=>(i/10|0)+'-'+i%10),5),bk:nums(o.bk,Object.keys(KINDS)),fl:f.fl.map((_,i)=>n((o.fl||[])[i])),st:nums(o.st,Object.keys(f.st)),
+  wish:(Array.isArray(o.wish)?o.wish:[]).filter(w=>w&&Object.hasOwn(WISH,w.k)&&n(w.n)).slice(0,3).map(w=>({k:w.k,n:n(w.n),p:n(w.p),r:n(w.r,5000)})),keep:flags(o.keep,KEEP.map(k=>k[0])),peb:PEBS.some(p=>p[0]===o.peb)?o.peb:'stone',songs:flags(o.songs,SONGS.map(x=>x.id)),song:o.song==='mix'||SONGS.some(x=>x.id===o.song)?o.song:'lull',
+  set:Object.fromEntries(Object.keys(f.set).map(k=>[k,!(o.set&&o.set[k]===false)])),seen:flags(o.seen,[...Object.keys(KINDS),'deep']),day:o.day&&n(o.day.d)?{d:n(o.day.d),b:n(o.day.b),n:n(o.day.n)}:null})}
+/* a raised ep tells the account copy that this save was chosen on purpose */
+function useCode(o){const ep=S.ep+1;S=o;S.ep=ep;S.cur=far();G=hold=pending=null;home();save();Snd.vol();toast('Your progress is here')}
 
 /* ---------- songs ---------- */
 /* Each bar is "chord:melody", one character per eighth note. 1-7 are steps of the scale, a-g the octave above, A-G the octave below,
@@ -641,9 +664,12 @@ book(){const ks=Object.keys(KINDS);sheet(head('Pond book')+`<div class="grid">${
  document.querySelectorAll('#sheet canvas').forEach(c=>{const x=c.getContext('2d'),k=c.dataset.k;if(c.dataset.w!==undefined)seen.observe(c);else if(k==='koi')drawKoi(x);else x.drawImage(art(k==='sleeper'?3:world).bud[0][k],14,14,140,140)})},
 songs(){const own=x=>!x.cost||S.songs[x.id],on=id=>S.set.mus&&S.song===id,heard=this.heard;sheet(head('Songs')+purse()+'<p style="color:var(--dim);margin:6px 0 12px">Your flowers play along in the same key.</p>'+SONGS.map(x=>`<div class="row"><div><b>${x.name}</b><p>${x.say}</p></div><div class="acts">${own(x)?`<button class="pill ${on(x.id)?'':'off'}" data-song="${x.id}">${on(x.id)?'Playing':'Play'}</button>`:`<button class="pill off" data-try="${x.id}">${heard===x.id?'Stop':'Listen'}</button><button class="pill ${x.cost>S.light?'off':''}" data-song="${x.id}" aria-label="Buy ${x.name} for ${x.cost} light"><svg width="16" height="16"><use href="#i-lit"/></svg>${fmt(x.cost)}</button>`}</div></div>`).join('')
  +(SONGS.filter(own).length>1?`<div class="row"><div><b>All my songs</b><p>One after another</p></div><button class="pill ${on('mix')?'':'off'}" data-song="mix">${on('mix')?'Playing':'Play'}</button></div>`:'')+(S.set.mus?'<button class="btn alt" style="width:100%;margin-top:12px" data-song="off">Turn music off</button>':''))},
+move(){this.found=null;sheet(head('Move progress')+`<h3>From here</h3><p style="color:var(--dim)">Copy your code, then open Ripple in the other place and paste it there. A pool you are halfway through stays behind.</p><button class="btn" style="width:100%;margin-top:12px" data-a="copy">Copy my progress</button><textarea id="code-out" readonly rows="3" aria-label="Your progress code" hidden></textarea>
+ <h3>To here</h3><p style="color:var(--dim)">Paste a code from your other Ripple.</p><textarea id="code-in" rows="3" aria-label="Paste a progress code" placeholder="RIPPLE1..." autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="code-msg" role="status"></p><button class="btn alt" style="width:100%;margin-top:12px" data-a="paste">Check code</button>`);
+ $('code-in').oninput=()=>{this.found=null;$('code-msg').textContent='';document.querySelector('[data-a=paste]').textContent='Check code'}},
 ponds(){sheet(head('Ponds')+`<div class="grid">${WORLDS.map((w,i)=>{const un=open(i,0);let n=0;for(let l=0;l<10;l++)n+=(S.lv[i+'-'+l]||{s:0}).s;return`<button class="${i===mapAt?'on':''}" data-pond="${i}" style="${un?'':'opacity:.65'}"><i class="dab" style="background:linear-gradient(${w.a},${w.b});border-color:${w.pet}">${i+1}</i><b>${w.name}</b><span>${un?n+' of 30 stars':'Not open yet'}</span></button>`}).join('')}</div>`);const o=$('sheet').querySelector('.on');if(o)o.scrollIntoView({block:'center'})},
 set(){const r=(k,n,d)=>`<div class="row"><div><b>${n}</b>${d?`<p>${d}</p>`:''}</div><button class="sw" role="switch" aria-checked="${S.set[k]}" aria-label="${n}" data-set="${k}"></button></div>`;
- sheet(head('Settings')+r('snd','Sound','Every flower plays the next note')+r('mus','Music')+r('hap','Vibration','On phones that support it')+`<div class="row"><div><b>Your progress</b><p>${cloudReady?'Saved on this device and to your Claude account, so you can carry on from another one.':'Saved on this device as you play.'}</p></div></div><div class="row"><div><b>Start again</b><p>Clears everything you have grown</p></div><button class="pill off" data-a="wipe">Clear</button></div><div style="margin-top:14px"><claude-share style="--claude-color:#fff6e6;--claude-background:#0000"></claude-share></div>`)},
+ sheet(head('Settings')+r('snd','Sound','Every flower plays the next note')+r('mus','Music')+r('hap','Vibration','On phones that support it')+`<div class="row"><div><b>Your progress</b><p>${cloudReady?'Saved on this device and to your Claude account, so you can carry on from another one.':'Saved on this device as you play.'}</p></div></div><div class="row"><div><b>Move your progress</b><p>Copy a code to another browser, phone or home screen app</p></div><button class="pill" data-open="move">Open</button></div><div class="row"><div><b>Start again</b><p>Clears everything you have grown</p></div><button class="pill off" data-a="wipe">Clear</button></div><div style="margin-top:14px"><claude-share style="--claude-color:#fff6e6;--claude-background:#0000"></claude-share></div>`)},
 pause(){paused=true;save();const g=G;sheet(`<div class="res"><h2>Paused</h2><p style="margin-top:8px">${g.mode==='zen'?`${fmt(g.light)} light gathered`:`${g.bl} open, ${g.goal>g.bl?g.goal-g.bl+' to go':'goal reached'}. This pool will wait for you.`}</p><button class="btn" data-a="resume">Carry on</button>${g.mode==='zen'?'':'<button class="btn alt" data-a="again">Start this pool again</button>'}<button class="btn alt" data-a="leave">${g.mode==='zen'?'Collect and go home':'Save and go home'}</button></div>`,true)}};
 function drawKoi(x){const g=x.createRadialGradient(84,84,5,84,84,80);g.addColorStop(0,'#ffc84a88');g.addColorStop(1,'#ffc84a00');x.fillStyle=g;x.fillRect(0,0,168,168);koiOn(x)}
 function koiOn(x){x.save();x.translate(96,84);x.scale(2,2);x.rotate(-.5);x.fillStyle='#ff9d2e';x.beginPath();x.moveTo(-22,0);x.quadraticCurveTo(-32,-12,-42,-9);x.quadraticCurveTo(-34,0,-42,9);x.quadraticCurveTo(-32,12,-22,0);x.fill();for(const q of[-1,1]){x.beginPath();x.ellipse(8,q*11,9,4,q*.7,0,TAU);x.fill()}x.fillStyle='#ffc53d';x.beginPath();x.moveTo(27,0);x.bezierCurveTo(18,-14,-6,-12,-26,-1);x.lineTo(-26,1);x.bezierCurveTo(-6,12,18,14,27,0);x.fill();x.fillStyle='#fff3cf';x.beginPath();x.ellipse(8,-2,7,5,.3,0,TAU);x.fill();x.fillStyle='#3a1a08';for(const q of[-1,1]){x.beginPath();x.arc(19,q*4.5,1.6,0,TAU);x.fill()}x.restore()}
@@ -671,7 +697,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.peb){S.peb=d.peb;save();const y=$('sheet').scrollTop;VIEW.grow();$('sheet').scrollTop=y}
  else if(d.wish){const w=S.wish[d.wish];if(w.p>=w.n){give(w.r);toast(`${w.r} light`);Snd.win(2)}S.wish.splice(d.wish,1);const ex=w.k;wishFill();save();VIEW.wish()}
  else if(d.set){S.set[d.set]=!S.set[d.set];b.setAttribute('aria-checked',S.set[d.set]);Snd.on();Snd.vol();save()}
- else if(d.a)({close:shut,resume(){paused=false;close()},again(){close();again()},leave,home:leave,next(){const g=G;if(g.l===9){G=null;close();map()}else play('level',g.w,g.l+1)},grow(){VIEW.grow()},wipe(){if(b.dataset.sure){S=fresh(S.ep+1);G=null;pending=null;home();save();toast('A fresh pond')}else{b.dataset.sure=1;b.textContent='Tap to confirm'}}})[d.a]()});
+ else if(d.a)({close:shut,resume(){paused=false;close()},again(){close();again()},leave,home:leave,next(){const g=G;if(g.l===9){G=null;close();map()}else play('level',g.w,g.l+1)},grow(){VIEW.grow()},
+ copy(){const t=toCode(),o=$('code-out'),by=()=>{o.hidden=false;o.value=t;o.focus();o.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}toast(ok?'Code copied':'Select the code and copy it')};if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>toast('Code copied'),by);else by()},
+ paste(){if(VIEW.found){useCode(VIEW.found);VIEW.found=null;return}const o=fromCode($('code-in').value);if(!o){$('code-msg').textContent='That code is not complete. Copy it again and paste all of it.';return}VIEW.found=o;const d=x=>`${Object.keys(x.lv).length} pools, ${fmt(starSum(x))} stars, ${fmt(x.light)} light`;$('code-msg').textContent=`This code has ${d(o)}. It will replace what is here: ${d(S)}.`;b.textContent='Replace my progress'},
+ wipe(){if(b.dataset.sure){S=fresh(S.ep+1);G=hold=null;pending=null;home();save();toast('A fresh pond')}else{b.dataset.sure=1;b.textContent='Tap to confirm'}}})[d.a]()});
 function shut(){if(mode==='play'&&G&&G.done){const g=G;close();G=null;S.cur=far();map()}else if(mode==='home')home();else close()}
 $('veil').addEventListener('click',e=>{if(e.target===$('veil')&&!$('sheet').dataset.lock)shut()});
 $('go').onclick=()=>{if(hold)resume(hold);else{S.cur=far();play('level',...S.cur)}};
